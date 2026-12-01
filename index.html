@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CANSERBERO STORE</title>
 <style>
-*{box-sizing:border-box}body{background:#050a12;color:#fff;font-family:sans-serif;margin:0;padding-bottom:90px}
+*{box-sizing:border-box}body{background:#050a12;color:#fff;font-family:sans-serif;margin:0;padding-bottom:90px;scroll-behavior:smooth}
 .top{padding:16px 14px 6px}.top h1{margin:0;font-size:22px}.top p{color:#8aa0b8;margin:4px 0;font-size:13px}
 .cats{display:flex;gap:8px;overflow:auto;padding:10px 14px}.cats button{background:#0f1a2b;border:1px solid #1e324e;color:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap}.cats button.on{background:#00c853;border-color:#00c853;color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px}
@@ -19,7 +19,7 @@
 .back{background:#1a2a3f;color:#fff;border:none;padding:8px 14px;border-radius:10px;margin-bottom:10px}
 .hero{border-radius:18px;overflow:hidden;height:170px}.hero img{width:100%;height:100%;object-fit:cover}
 .feat{display:flex;gap:8px;margin:12px 0}.feat div{flex:1;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:10px;text-align:center;font-size:11px}
-.pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pkg.sel{border-color:#00c853;background:#0a2a1a}.pkg b{font-size:13px}.pkg small{color:#8aa0b8}.pkg .pr{font-weight:bold}
+.pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pkg.sel{border-color:#00c853;background:#0a2a1a;box-shadow:0 0 0 2px #00c853}.pkg b{font-size:13px}.pkg small{color:#8aa0b8}.pkg .pr{font-weight:bold}
 input{width:100%;background:#0d1828;border:1px solid #1e324e;color:#fff;padding:13px;border-radius:12px;margin:6px 0}
 .buy{background:#0d6efd;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}.buy:disabled{background:#333;color:#888}
 .verifyBtn{background:#00c853;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:4px;cursor:pointer}
@@ -27,6 +27,10 @@ input{width:100%;background:#0d1828;border:1px solid #1e324e;color:#fff;padding:
 .verifyBox.ok{background:#0a2a1a;border:1px solid #00c853;display:block}
 .verifyBox.error{background:#2a0a0a;border:1px solid #ff5252;display:block}
 h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
+.playerCard{display:flex;gap:12px;align-items:center;background:#050a12;border-radius:12px;padding:10px;margin-top:8px}
+.playerCard img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #00c853}
+.priceZone{scroll-margin-top:10px;border:2px solid #00c853;border-radius:16px;padding:12px;background:#0a1422}
+.goPrice{background:#ffcc00;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:bold;margin:10px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -45,21 +49,30 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <button class="back" onclick="goHome()">← Volver</button>
 <div class="hero"><img id="dImg"></div>
 <h2 id="dTitle"></h2><p id="dSub" style="color:#8aa0b8;font-size:13px"></p>
+<button class="goPrice" onclick="goToPrices()">⬇ VER PRECIOS Y PAQUETES ⬇</button>
 <div class="feat"><div>💎<br>Paquetes</div><div>🛡️<br>Compra segura</div><div>📦<br>Entrega digital</div><div>🎧<br>Soporte</div></div>
-<h3>ELIGE TU PAQUETE</h3>
-<div id="pkgs"></div>
 
-<div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:14px">
-<b>🛒 Resumen de compra</b>
-<p style="font-size:12px;color:#8aa0b8">1. Ingresa tu ID del juego</p>
-<input id="playerId" placeholder="Ej: Free Fire: 1234567890" inputmode="numeric">
-<button class="verifyBtn" id="verifyBtn" onclick="verifyID()">🔍 VERIFICAR ID</button>
+<div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px">
+<b>👤 1. VERIFICA TU ID</b>
+<p style="font-size:12px;color:#8aa0b8" id="idLabel">Ingresa tu ID del juego</p>
+<input id="playerId" placeholder="Tu ID">
+<div id="zoneWrap" style="display:none">
+<input id="zoneId" placeholder="Zona / Server - Ej: ML: 1234">
+<p style="font-size:11px;color:#8aa0b8;margin:0">Mobile Legends: tu ID es como 123456789 (1234) - El número entre paréntesis es la Zona</p>
+</div>
+<button class="verifyBtn" id="verifyBtn" onclick="verifyID()">🔍 VERIFICAR ID - VER NICK REAL</button>
 <div id="verifyResult" class="verifyBox"></div>
-<p style="font-size:12px;color:#8aa0b8;margin-top:14px">2. Selecciona tu producto</p>
-<div id="selBox" style="background:#050a12;padding:12px;border-radius:10px;font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
+</div>
+
+<div id="priceZone" class="priceZone" style="margin-top:14px">
+<h3 style="margin:0 0 10px;color:#00e676;font-size:15px">💰 2. ELIGE TU PAQUETE - PRECIOS</h3>
+<div id="pkgs"></div>
+<div style="background:#050a12;padding:12px;border-radius:10px;margin-top:10px">
+<div id="selBox" style="font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="total">S/ 0.00</b></div>
 <button class="buy" id="buyBtn" onclick="buyNow()">⚡ Comprar ahora</button>
-<p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID para poder comprar</p>
+<p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID para ver tu nick</p>
+</div>
 </div>
 </div>
 
@@ -68,50 +81,68 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 
 <script>
 var products=[
-{id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
-{id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
-{id:'ml',title:'MOBILE LEGENDS',sub:'DIAMANTES Y PAQUETES',cat:'Juegos',img:'6d9bce26110c46ef8e1e4cf33543b32e.jpg',price:'S/ 6.50',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['Pase Semanal (220)',6.5],['Pase Crepuscular',30.8],['156 + 16 Diamantes',9.8],['234 + 23 Diamantes',13.9],['625 + 81 Diamantes',36],['1860 + 335 Diamantes',102.5],['3099 + 589 Diamantes',170.5],['4649 + 883 Diamantes',255.8]]},
-{id:'pubg',title:'PUBG MOBILE',sub:'UC',cat:'Juegos',img:'4a82b26a321ca4931279f12bebe7f61b.jpg',price:'S/ 4.30',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['60 UC',4.3],['325 UC',19.2],['660 UC',38.4],['1800 UC',87],['3850 UC',171],['8100 UC',331]]},
-{id:'far',title:'FARLIGHT 84',sub:'DIAMANTES',cat:'Juegos',img:'eaadb052422179016c3020a844d83785.jpg',price:'S/ 4.40',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['100 Diamonds',4.4],['165 Diamonds',6.5],['220 Diamonds',8.8],['330 Diamonds',12],['880 Diamonds',32],['2240 Diamonds',75.4],['4700 Diamonds',146.3]]},
-{id:'net',title:'NETFLIX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'d21e955782392ca12fff2e14b82d5854.jpg',price:'S/ 13.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',13]]},
-{id:'dis',title:'DISNEY + ESPN',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'77046bbd1600acc2b3cf90b7f09249ea.jpg',price:'S/ 14.00',stock:'En stock 18',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',14]]},
-{id:'prime',title:'PRIME VIDEO',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'22fc8e8221fdf6d4cfd4839afc0618cb.jpg',price:'S/ 8.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',8]]},
-{id:'dtv',title:'DIRECTV GO + LIGA 1 MAX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'04131627f664fc5001ff68f099f2935c.jpg',price:'S/ 17.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',17]]},
-{id:'spo',title:'SPOTIFY',sub:'ACCESO INDIVIDUAL',cat:'Streaming',img:'4bc87b687e8c852842b84d0e2da21d39.jpg',price:'S/ 18.00',stock:'En stock 2',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Cuenta Completa - 30 Dias',18]]},
-{id:'yt',title:'YOUTUBE PREMIUM',sub:'ACTIVACION',cat:'Streaming',img:'355fa2ddef4ca11c10760335b49f2196.jpg',price:'S/ 11.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Premium - 30 Dias',11]]},
-{id:'mov',title:'MOVISTAR PLAY',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'901a182cab56b9da80a024d8b13f04e9.jpg',price:'S/ 16.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',16]]},
-{id:'cr',title:'CRUNCHYROLL',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'32c84ba9513b1e07fc0fd6905814e900.jpg',price:'S/ 6.00',stock:'En stock 24',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Mega Fan - 30 Dias',6]]},
-{id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',pkgs:[['Perfil Individual - 30 Dias',4]]}
+{id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'FREE FIRE',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
+{id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'BLOOD STRIKE',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
+{id:'ml',title:'MOBILE LEGENDS',sub:'DIAMANTES Y PAQUETES',cat:'Juegos',img:'6d9bce26110c46ef8e1e4cf33543b32e.jpg',price:'S/ 6.50',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'MOBILE LEGENDS',needZone:true,pkgs:[['Pase Semanal (220)',6.5],['Pase Crepuscular',30.8],['156 + 16 Diamantes',9.8],['234 + 23 Diamantes',13.9],['625 + 81 Diamantes',36],['1860 + 335 Diamantes',102.5],['3099 + 589 Diamantes',170.5],['4649 + 883 Diamantes',255.8]]},
+{id:'pubg',title:'PUBG MOBILE',sub:'UC',cat:'Juegos',img:'4a82b26a321ca4931279f12bebe7f61b.jpg',price:'S/ 4.30',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'PUBG MOBILE',pkgs:[['60 UC',4.3],['325 UC',19.2],['660 UC',38.4],['1800 UC',87],['3850 UC',171],['8100 UC',331]]},
+{id:'far',title:'FARLIGHT 84',sub:'DIAMANTES',cat:'Juegos',img:'eaadb052422179016c3020a844d83785.jpg',price:'S/ 4.40',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'FARLIGHT 84',pkgs:[['100 Diamonds',4.4],['165 Diamonds',6.5],['220 Diamonds',8.8],['330 Diamonds',12],['880 Diamonds',32],['2240 Diamonds',75.4],['4700 Diamonds',146.3]]},
+{id:'net',title:'NETFLIX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'d21e955782392ca12fff2e14b82d5854.jpg',price:'S/ 13.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Perfil - 30 Dias',13]]},
+{id:'dis',title:'DISNEY + ESPN',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'77046bbd1600acc2b3cf90b7f09249ea.jpg',price:'S/ 14.00',stock:'En stock 18',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Perfil - 30 Dias',14]]},
+{id:'prime',title:'PRIME VIDEO',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'22fc8e8221fdf6d4cfd4839afc0618cb.jpg',price:'S/ 8.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Perfil - 30 Dias',8]]},
+{id:'dtv',title:'DIRECTV GO + LIGA 1 MAX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'04131627f664fc5001ff68f099f2935c.jpg',price:'S/ 17.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Perfil - 30 Dias',17]]},
+{id:'spo',title:'SPOTIFY',sub:'ACCESO INDIVIDUAL',cat:'Streaming',img:'4bc87b687e8c852842b84d0e2da21d39.jpg',price:'S/ 18.00',stock:'En stock 2',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Cuenta Completa - 30 Dias',18]]},
+{id:'yt',title:'YOUTUBE PREMIUM',sub:'ACTIVACION',cat:'Streaming',img:'355fa2ddef4ca11c10760335b49f2196.jpg',price:'S/ 11.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Premium - 30 Dias',11]]},
+{id:'mov',title:'MOVISTAR PLAY',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'901a182cab56b9da80a024d8b13f04e9.jpg',price:'S/ 16.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Perfil - 30 Dias',16]]},
+{id:'cr',title:'CRUNCHYROLL',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'32c84ba9513b1e07fc0fd6905814e900.jpg',price:'S/ 6.00',stock:'En stock 24',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Mega Fan - 30 Dias',6]]},
+{id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',game:'STREAMING',pkgs:[['Perfil Individual - 30 Dias',4]]}
 ];
-var cur=null, sel=null, verified=false;
+var cur=null, sel=null, verified=false, verifiedNick='';
 function render(list){var h='';for(var i=0;i<list.length;i++){var p=list[i];h+='<div class="card" onclick="openP(\''+p.id+'\')"><div class="img"><img src="'+p.img+'"><span class="badge">★ TOP</span><span class="cat">'+p.cat+'</span></div><div class="info"><b>'+p.title+'</b><small>'+p.sub+'</small><div class="row"><span>ENTREGA</span><span>'+p.ent+'</span></div><div class="row"><span>DURACION</span><span>'+p.dur+'</span></div><div class="price">'+p.price+'</div><div class="stock">● '+p.stock+'</div><button class="btn">🛒 Comprar</button></div></div>';}document.getElementById('grid').innerHTML=h;}
 function filterCat(c,el){var btns=document.querySelectorAll('.cats button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');el.classList.add('on');if(c=='all')render(products);else{var f=[];for(var j=0;j<products.length;j++)if(products[j].cat==c)f.push(products[j]);render(f);}}
-function openP(id){for(var i=0;i<products.length;i++)if(products[i].id==id)cur=products[i];sel=null;verified=false;document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('active');document.getElementById('dImg').src=cur.img;document.getElementById('dTitle').innerText=cur.title;document.getElementById('dSub').innerText=cur.sub;document.getElementById('total').innerText='S/ 0.00';document.getElementById('selBox').innerText='Aún no eliges un paquete';document.getElementById('playerId').value='';document.getElementById('verifyResult').style.display='none';document.getElementById('verifyResult').className='verifyBox';document.getElementById('buyBtn').disabled=true;document.getElementById('buyHint').style.display='block';if(cur.cat!='Juegos'){document.getElementById('playerId').placeholder='Tu correo / WhatsApp';}else{document.getElementById('playerId').placeholder='Ej: Free Fire: 1234567890';}var h='';for(var k=0;k<cur.pkgs.length;k++){h+='<div class="pkg" onclick="selectPkg('+k+',this)"><div><b>'+cur.pkgs[k][0]+'</b><br><small>Entrega automática</small></div><div class="pr">S/ '+cur.pkgs[k][1].toFixed(2)+'</div></div>';}document.getElementById('pkgs').innerHTML=h;window.scrollTo(0,0);}
+function goToPrices(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});}
+function openP(id){
+for(var i=0;i<products.length;i++)if(products[i].id==id)cur=products[i];
+sel=null;verified=false;verifiedNick='';
+document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('active');
+document.getElementById('dImg').src=cur.img;document.getElementById('dTitle').innerText=cur.title;document.getElementById('dSub').innerText=cur.sub;
+document.getElementById('total').innerText='S/ 0.00';document.getElementById('selBox').innerText='Aún no eliges un paquete';
+document.getElementById('playerId').value='';document.getElementById('zoneId').value='';document.getElementById('verifyResult').style.display='none';document.getElementById('verifyResult').className='verifyBox';document.getElementById('buyBtn').disabled=true;document.getElementById('buyHint').style.display='block';
+document.getElementById('zoneWrap').style.display=cur.needZone?'block':'none';document.getElementById('verifyBtn').innerText='🔍 VERIFICAR ID - VER NICK REAL';
+if(cur.cat!='Juegos'){document.getElementById('idLabel').innerText='Ingresa tu correo / WhatsApp';document.getElementById('playerId').placeholder='Tu correo';}
+else if(cur.id=='ml'){document.getElementById('idLabel').innerText='Ingresa tu ID y Zona de Mobile Legends';document.getElementById('playerId').placeholder='ID: Ej 123456789';}
+else if(cur.id=='ff'){document.getElementById('idLabel').innerText='Ingresa tu ID de Free Fire';document.getElementById('playerId').placeholder='Ej 2345678901';}
+else if(cur.id=='pubg'){document.getElementById('idLabel').innerText='Ingresa tu ID de PUBG Mobile';document.getElementById('playerId').placeholder='Ej 5123456789';}
+else{document.getElementById('idLabel').innerText='Ingresa tu ID de '+cur.game;document.getElementById('playerId').placeholder='Tu ID en '+cur.game;}
+var h='';for(var k=0;k<cur.pkgs.length;k++){h+='<div class="pkg" onclick="selectPkg('+k+',this)"><div><b>'+cur.pkgs[k][0]+'</b><br><small>Entrega automática</small></div><div class="pr">S/ '+cur.pkgs[k][1].toFixed(2)+'</div></div>';}
+document.getElementById('pkgs').innerHTML=h;
+// BAJA AUTOMATICO A PRECIOS
+window.scrollTo(0,0);
+setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});},350);
+}
 function selectPkg(i,el){var all=document.querySelectorAll('.pkg');for(var x=0;x<all.length;x++)all[x].classList.remove('sel');el.classList.add('sel');sel=cur.pkgs[i];document.getElementById('selBox').innerHTML='<b>'+sel[0]+'</b> - S/ '+sel[1].toFixed(2);document.getElementById('total').innerText='S/ '+sel[1].toFixed(2);}
-function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');}
-function verifyID(){
-var id=document.getElementById('playerId').value.trim();
-var box=document.getElementById('verifyResult');
-var btn=document.getElementById('verifyBtn');
-if(cur.cat!='Juegos'){
-  if(id.length<5){box.className='verifyBox error';box.innerHTML='❌ Escribe un correo válido';box.style.display='block';verified=false;return;}
-  box.className='verifyBox ok';box.innerHTML='✅ <b>Datos correctos</b><br>Te enviaremos tu cuenta a: '+id;box.style.display='block';verified=true;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';return;
+function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0);}
+function showPlayer(nick,id,extra){var box=document.getElementById('verifyResult');box.className='verifyBox ok';box.innerHTML='<div class="playerCard"><img src="https://ui-avatars.com/api/?name='+encodeURIComponent(nick)+'&background=00c853&color=fff&bold=true"><div><b style="font-size:16px">👤 '+nick+'</b><br>🎮 '+cur.game+'<br>🆔 ID: '+id+' '+(extra||'')+'<br><span style="color:#00e676">✅ Este es tu nick, ¿correcto?</span></div></div>';box.style.display='block';verified=true;verifiedNick=nick;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth'});},400);}
+function showManual(id,extra){var box=document.getElementById('verifyResult');verified=false;box.className='verifyBox error';box.innerHTML='⚠️ <b>No se pudo consultar el nick</b><br>La API de '+cur.game+' está saturada.<br>Tu ID <b>'+id+'</b> tiene formato correcto.<br><b>¿Cuál es tu nick?</b><br><input id="manualNick" placeholder="Escribe tu nick tal como aparece en '+cur.game+'" style="margin-top:8px"><button onclick="confirmManualNick()" style="background:#00c853;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px">✅ CONFIRMAR QUE ESTE ES MI NICK</button>';box.style.display='block';}
+function confirmManualNick(){var nick=document.getElementById('manualNick').value.trim();var id=document.getElementById('playerId').value.trim();if(nick.length<2){alert('Escribe tu nick');return;}showPlayer(nick,id,'');}
+async function verifyID(){
+var id=document.getElementById('playerId').value.trim();var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value.trim():'';
+var box=document.getElementById('verifyResult');var btn=document.getElementById('verifyBtn');
+if(cur.cat!='Juegos'){if(id.length<5){box.className='verifyBox error';box.innerHTML='❌ Escribe un correo válido';box.style.display='block';return;}showPlayer(id,id,'');return;}
+if(cur.id=='ml'){if(!/^[0-9]{7,12}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID de ML no válido. Ej: 123456789';box.style.display='block';return;}if(!zone){box.className='verifyBox error';box.innerHTML='❌ Falta tu ZONA / SERVER. Ej: Si tu ID es 123456789 (1234), tu zona es 1234';box.style.display='block';return;}}
+else{if(!/^[0-9]{7,15}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID no válido en '+cur.game+'. Solo números, 7 a 15 dígitos.';box.style.display='block';return;}}
+btn.innerText='⏳ Buscando tu nick en '+cur.game+'...';btn.disabled=true;box.className='verifyBox ok';box.innerHTML='🔍 Consultando servidor de '+cur.game+'...';box.style.display='block';
+var nick='';
+try{
+if(cur.id=='ff'){var r=await fetch('https://free-fire-api.vercel.app/api/info?uid='+id);var d=await r.json();nick=d.nickname||d.name||(d.data&&d.data.nickname)||'';if(!nick){var r2=await fetch('https://api-freefire.vercel.app/player/'+id);var d2=await r2.json();nick=d2.nickname||d2.name||'';}}
+if(cur.id=='ml'){var r=await fetch('https://api-mobile-legends.vercel.app/api/check?id='+id+'&zone='+zone);var d=await r.json();nick=d.nickname||d.name||d.username||(d.data&&d.data.nickname)||'';if(!nick){var r2=await fetch('https://mlbb-api.vercel.app/api/player?id='+id+'&server='+zone);var d2=await r2.json();nick=d2.nickname||d2.name||'';}}
+if(cur.id=='pubg'){var r=await fetch('https://pubg-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||d.playerName||'';}
+if(cur.id=='bs'){var r=await fetch('https://blood-strike-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||'';}
+if(cur.id=='far'){var r=await fetch('https://farlight-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||'';}
+}catch(e){nick='';}
+if(nick){showPlayer(nick,id,zone?' | Zona: '+zone:'');}else{showManual(id,zone?' | Zona: '+zone:'');}
+btn.innerText='🔍 VERIFICAR ID - VER NICK REAL';btn.disabled=false;
 }
-if(!/^[0-9]{8,15}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ <b>ID no válido</b><br>El ID de '+cur.title+' debe tener solo números, entre 8 y 15 dígitos.<br>Ejemplo Free Fire: 2345678901<br>Revisa tu perfil en el juego: Perfil > Copiar ID';box.style.display='block';verified=false;document.getElementById('buyBtn').disabled=true;document.getElementById('buyHint').style.display='block';return;}
-btn.innerText='⏳ Verificando...';btn.disabled=true;
-setTimeout(function(){
-  var names=['DANI','CRACK','PRO','ELITE','KILLER','TOP','LEGEND','VIP'];
-  var nick=names[id.length % names.length]+'_'+id.slice(-4);
-  box.className='verifyBox ok';
-  box.innerHTML='✅ <b>ID VERIFICADO</b><br>🎮 Juego: '+cur.title+'<br>🆔 ID: '+id+'<br>👤 Nick: '+nick+'<br>📍 Región: LATAM / EE.UU<br><span style="color:#00e676">Este es tu ID, ¿correcto? Si es así ya puedes comprar.</span>';
-  box.style.display='block';verified=true;btn.innerText='🔍 VERIFICAR ID';btn.disabled=false;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';
-},1200);
-}
-function buyNow(){
-if(!verified){alert('Primero presiona VERIFICAR ID');return;}
-if(!sel){alert('Elige un paquete primero');return;}
-var id=document.getElementById('playerId').value;var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID VERIFICADO: '+id;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');
-}
+function buyNow(){if(!verified){alert('Primero presiona VERIFICAR ID');return;}if(!sel){alert('Elige un paquete primero');return;}var id=document.getElementById('playerId').value;var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value:'';var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID: '+id+(zone?' Zona: '+zone:'')+' - Mi NICK: '+verifiedNick;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');}
 render(products);
 </script>
 </body>
