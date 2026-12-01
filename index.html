@@ -4,36 +4,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CANSERBERO STORE</title>
 <style>
-*{box-sizing:border-box} body{background:#050a12;color:#fff;font-family:sans-serif;margin:0;padding-bottom:90px}
-.top{padding:16px 14px 6px} .top h1{margin:0;font-size:22px} .top p{color:#8aa0b8;margin:4px 0;font-size:13px}
-.cats{display:flex;gap:8px;overflow:auto;padding:10px 14px} .cats button{background:#0f1a2b;border:1px solid #1e324e;color:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap} .cats button.on{background:#00c853;border-color:#00c853;color:#000;font-weight:bold}
+*{box-sizing:border-box}body{background:#050a12;color:#fff;font-family:sans-serif;margin:0;padding-bottom:90px}
+.top{padding:16px 14px 6px}.top h1{margin:0;font-size:22px}.top p{color:#8aa0b8;margin:4px 0;font-size:13px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px 14px}.cats button{background:#0f1a2b;border:1px solid #1e324e;color:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap}.cats button.on{background:#00c853;border-color:#00c853;color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px}
 .card{background:#0d1828;border:1px solid #1e324e;border-radius:18px;overflow:hidden;cursor:pointer}
-.card .img{height:130px;position:relative} .card .img img{width:100%;height:100%;object-fit:cover} .badge{position:absolute;top:8px;left:8px;background:#ffcc00;color:#000;font-size:10px;font-weight:bold;padding:3px 7px;border-radius:10px} .cat{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);font-size:10px;padding:3px 7px;border-radius:10px}
-.card .info{padding:10px} .card b{font-size:13px} .card small{color:#8aa0b8;font-size:11px;display:block;margin:2px 0 8px}
+.card .img{height:130px;position:relative}.card .img img{width:100%;height:100%;object-fit:cover}.badge{position:absolute;top:8px;left:8px;background:#ffcc00;color:#000;font-size:10px;font-weight:bold;padding:3px 7px;border-radius:10px}.cat{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);font-size:10px;padding:3px 7px;border-radius:10px}
+.card .info{padding:10px}.card b{font-size:13px}.card small{color:#8aa0b8;font-size:11px;display:block;margin:2px 0 8px}
 .row{display:flex;justify-content:space-between;font-size:11px;color:#b0c4d8;border-bottom:1px solid #1a2a3f;padding:5px 0}
-.price{text-align:right;font-weight:bold;font-size:16px;margin:8px 0 2px} .stock{font-size:11px;color:#00e676} .btn{background:#0d6efd;color:#fff;border:none;width:100%;padding:10px;border-radius:10px;font-weight:bold;margin-top:6px}
+.price{text-align:right;font-weight:bold;font-size:16px;margin:8px 0 2px}.stock{font-size:11px;color:#00e676}.btn{background:#0d6efd;color:#fff;border:none;width:100%;padding:10px;border-radius:10px;font-weight:bold;margin-top:6px}
 .wsp{position:fixed;bottom:82px;right:14px;background:#25D366;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;z-index:99}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1422;border-top:1px solid #1e324e;display:flex;justify-content:space-around;padding:10px 0} .nav div{text-align:center;font-size:11px;color:#8aa0b8} .nav div.on{color:#fff}
-.detail{display:none;padding:14px} .detail.active{display:block} .home.hidden{display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1422;border-top:1px solid #1e324e;display:flex;justify-content:space-around;padding:10px 0}.nav div{text-align:center;font-size:11px;color:#8aa0b8}.nav div.on{color:#fff}
+.detail{display:none;padding:14px}.detail.active{display:block}.home.hidden{display:none}
 .back{background:#1a2a3f;color:#fff;border:none;padding:8px 14px;border-radius:10px;margin-bottom:10px}
-.hero{border-radius:18px;overflow:hidden;height:170px} .hero img{width:100%;height:100%;object-fit:cover}
-.feat{display:flex;gap:8px;margin:12px 0} .feat div{flex:1;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:10px;text-align:center;font-size:11px}
-.pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer} .pkg.sel{border-color:#00c853;background:#0a2a1a} .pkg b{font-size:13px} .pkg small{color:#8aa0b8} .pkg .pr{font-weight:bold}
+.hero{border-radius:18px;overflow:hidden;height:170px}.hero img{width:100%;height:100%;object-fit:cover}
+.feat{display:flex;gap:8px;margin:12px 0}.feat div{flex:1;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:10px;text-align:center;font-size:11px}
+.pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pkg.sel{border-color:#00c853;background:#0a2a1a}.pkg b{font-size:13px}.pkg small{color:#8aa0b8}.pkg .pr{font-weight:bold}
 input{width:100%;background:#0d1828;border:1px solid #1e324e;color:#fff;padding:13px;border-radius:12px;margin:6px 0}
 .buy{background:#0d6efd;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}
-h3{margin:18px 0 10px;font-size:13px;letter-spacing:1px;color:#8aa0b8}
+h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </style>
 </head>
 <body>
-
 <div id="home">
-<div class="top"><h1>Todos los productos</h1><p>44 productos • CANSERBERO STORE</p></div>
-<div class="cats" id="cats">
-<button class="on" onclick="filter('all',this)">Todos</button>
-<button onclick="filter('Juegos',this)">Juegos</button>
-<button onclick="filter('Streaming',this)">Streaming</button>
-<button onclick="filter('Software',this)">Software</button>
+<div class="top"><h1>Todos los productos</h1><p>CANSERBERO STORE</p></div>
+<div class="cats">
+<button class="on" onclick="filterCat('all',this)">Todos</button>
+<button onclick="filterCat('Juegos',this)">Juegos</button>
+<button onclick="filterCat('Streaming',this)">Streaming</button>
+<button onclick="filterCat('Software',this)">Software</button>
 </div>
 <div class="grid" id="grid"></div>
 </div>
@@ -41,4 +40,13 @@ h3{margin:18px 0 10px;font-size:13px;letter-spacing:1px;color:#8aa0b8}
 <div id="detail" class="detail">
 <button class="back" onclick="goHome()">← Volver</button>
 <div class="hero"><img id="dImg"></div>
-<h2 id="
+<h2 id="dTitle"></h2><p id="dSub" style="color:#8aa0b8;font-size:13px"></p>
+<div class="feat"><div>💎<br>Paquetes</div><div>🛡️<br>Compra segura</div><div>📦<br>Entrega digital</div><div>🎧<br>Soporte</div></div>
+<h3>ELIGE TU PAQUETE</h3>
+<div id="pkgs"></div>
+<div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:14px">
+<b>🛒 Resumen de compra</b>
+<p style="font-size:12px;color:#8aa0b8">1. Ingresa tu ID</p>
+<input id="playerId" placeholder="ID del jugador / Correo si es Streaming">
+<p style="font-size:12px;color:#8aa0b8">2. Selecciona tu producto</p>
+<div id="selBox" style="background:#050a12
