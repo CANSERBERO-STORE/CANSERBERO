@@ -21,7 +21,7 @@
 .feat{display:flex;gap:8px;margin:12px 0}.feat div{flex:1;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:10px;text-align:center;font-size:11px}
 .pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pkg.sel{border-color:#00c853;background:#0a2a1a;box-shadow:0 0 0 2px #00c853}.pkg b{font-size:13px}.pkg small{color:#8aa0b8}.pkg .pr{font-weight:bold}
 input{width:100%;background:#0d1828;border:1px solid #1e324e;color:#fff;padding:13px;border-radius:12px;margin:6px 0}
-.buy{background:#0d6efd;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}.buy:disabled{background:#333;color:#888}
+.buy{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}.buy:disabled{background:#333;color:#888}
 .addCart{background:#ffcc00;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:8px}
 .verifyBtn{background:#00c853;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:4px;cursor:pointer}
 .verifyBox{border-radius:12px;padding:12px;margin-top:10px;font-size:13px;display:none}
@@ -34,19 +34,7 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 .goPrice{background:#ffcc00;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:bold;margin:10px 0;cursor:pointer}
 .panel{background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin:10px 0}
 .cartItem{display:flex;justify-content:space-between;background:#050a12;padding:12px;border-radius:10px;margin-bottom:8px}
-.bar{height:14px;background:#1a2a3f;border-radius:20px;overflow:hidden;margin:10px 0}
-.barFill{height:100%;background:linear-gradient(90deg,#00c853,#00e676);width:0%;transition:width 1s}
-.qrBox{background:#fff;border-radius:16px;padding:14px;text-align:center;color:#000;margin:12px 0;scroll-margin-top:10px}
-.qrBox img{width:230px;max-width:100%;border-radius:12px}
 .yapeNum{background:#5b2d8e;color:#fff;padding:12px;border-radius:12px;text-align:center;font-size:20px;font-weight:bold;letter-spacing:1px}
-.step{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:13px}
-.step span{width:26px;height:26px;border-radius:50%;background:#1a2a3f;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.step.done span{background:#00c853;color:#000;font-weight:bold}
-.uploadBox{border:2px dashed #5b2d8e;border-radius:14px;padding:14px;text-align:center;background:#120a20;margin-top:10px}
-.uploadBox input{display:none}
-.uploadBtn{background:#5b2d8e;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:bold;width:100%}
-.compPreview{width:100%;border-radius:12px;margin-top:10px;display:none}
-.adminBox{background:#1a0a0a;border:2px solid #ff5252;border-radius:14px;padding:14px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -65,21 +53,13 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <h3 style="color:#fff;font-size:16px">🛒 Tu Carrito</h3>
 <div id="cartList"></div>
 <div id="cartTotal" style="display:flex;justify-content:space-between;font-weight:bold;margin:10px 0"></div>
-<button class="buy" id="cartBuyBtn" onclick="openCheckoutCart()" style="display:none">💜 Pagar con Yape</button>
+<button class="buy" id="cartBuyBtn" onclick="openCheckoutCart()" style="display:none">💬 Pedir por WhatsApp</button>
 <button onclick="clearCart()" style="background:transparent;color:#ff5252;border:1px solid #ff5252;width:100%;padding:10px;border-radius:10px;margin-top:8px">Vaciar carrito</button>
 </div>
 <div id="ordersView" style="display:none;padding:0 14px">
-<h3 style="color:#fff;font-size:16px">📦 Mis Compras</h3>
-<p style="font-size:12px;color:#8aa0b8">Aquí ves tu barra. Cuando Danilo confirme tu Yape, se llena al 100%.</p>
-<div id="ordersList"></div>
-<div id="adminPanel" style="display:none">
-<div class="adminBox">
-<b>🔐 PANEL DEL DUEÑO - Solo Danilo</b>
-<p style="font-size:12px;color:#8aa0b8">Los pedidos te llegan por WhatsApp. Aquí solo confirmas los que tú hiciste en este celular.</p>
-<div id="adminList"></div>
-<button onclick="confirmAllPending()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold">✅ CONFIRMAR PAGOS PENDIENTES - LLENAR BARRA AL 100%</button>
-</div>
-</div>
+<h3 style="color:#fff;font-size:16px">📦 Cómo pedir</h3>
+<div class="panel"><b>1. Elige tu producto</b><p style="font-size:13px;color:#8aa0b8">Verifica tu ID, elige tu paquete.</p><b>2. Dale a Pedir por WhatsApp</b><p style="font-size:13px;color:#8aa0b8">Se abre el WhatsApp de Danilo con tu pedido ya escrito.</p><b>3. Yapea y manda tu captura</b><p style="font-size:13px;color:#8aa0b8">Yape: 924 883 886 - Danilo Quispe Mañaccasa<br>Ahí mismo en WhatsApp le mandas tu captura y te hace la recarga.</p></div>
+<a href="https://wa.me/51924883886?text=Hola%20Danilo%20quiero%20hacer%20un%20pedido" style="display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold">💬 Hablar con Danilo - 924 883 886</a>
 </div>
 <div id="accountView" style="display:none;padding:0 14px">
 <h3 style="color:#fff;font-size:16px">👤 Mi cuenta</h3>
@@ -112,63 +92,24 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <div id="selBox" style="font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="total">S/ 0.00</b></div>
 <button class="addCart" onclick="addToCart()">🛒 Agregar al Carrito</button>
-<button class="buy" id="buyBtn" onclick="buyNow()">💜 Pagar con Yape</button>
+<button class="buy" id="buyBtn" onclick="buyNow()">💬 Pedir por WhatsApp - 924 883 886</button>
+<p style="text-align:center;font-size:11px;color:#8aa0b8">Te manda directo al WhatsApp de Danilo con tu pedido listo.<br>Yape: 924 883 886 - Danilo Quispe Mañaccasa</p>
 <p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID</p>
 </div>
 </div>
 </div>
 
-<div id="checkout" class="detail">
-<button class="back" onclick="closeCheckout()">← Volver</button>
-<h2>💜 Paga con Yape</h2>
-<div id="checkoutInfo" style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px"></div>
-<div id="yapeSection" class="qrBox">
-<b style="font-size:14px">ESCANEA ESTE QR CON YAPE</b><br>
-<img src="yape.jpg" onerror="this.src='https://via.placeholder.com/300x300?text=SUBE+TU+QR+yape.jpg'">
-<p style="font-size:12px;color:#666;margin:6px 0">Si no sale tu QR, sube tu foto de Yape con el nombre <b>yape.jpg</b> a GitHub</p>
-<p style="font-size:13px;color:#000;font-weight:bold;margin:0">Danilo Quispe Mañaccasa</p>
-</div>
-<div class="yapeNum">📱 Yape: 924 883 886<br><span style="font-size:13px;font-weight:normal">Danilo Quispe Mañaccasa</span></div>
-<button onclick="copyYape()" style="background:#fff;color:#000;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px">📋 Copiar número de Yape</button>
-<div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:12px">
-<b>🧾 Paso 2: Sube tu comprobante</b>
-<p style="font-size:12px;color:#8aa0b8">1. Yapea el monto exacto<br>2. Toma captura de tu Yape<br>3. Súbela aquí y dale a "Ya pagué" - Se abrirá el WhatsApp de Danilo para enviarle tu pedido</p>
-<div class="uploadBox">
-<input type="file" id="compFile" accept="image/*" onchange="previewComp(event)">
-<button class="uploadBtn" onclick="document.getElementById('compFile').click()">📸 SUBIR COMPROBANTE DE YAPE</button>
-<p style="font-size:11px;color:#8aa0b8;margin:8px 0 0">Toca para elegir la captura de tu pago</p>
-<img id="compPreview" class="compPreview">
-<p id="compOk" style="display:none;color:#00e676;font-weight:bold;font-size:13px">✅ Comprobante listo para enviar</p>
-</div>
-<input id="yapeCode" placeholder="Nro. de operación de tu Yape Ej: 16979659 - OBLIGATORIO" style="margin-top:10px">
-<button onclick="iPaid()" style="background:#25D366;border:none;width:100%;padding:14px;border-radius:12px;font-weight:bold;font-size:15px">✅ YA PAGUÉ - ENVIAR PEDIDO A DANILO POR WHATSAPP</button>
-<p style="font-size:11px;color:#ffcc00;text-align:center">Al dar clic, se abrirá WhatsApp con tu pedido listo para enviarle a Danilo + aquí debes adjuntar tu captura</p>
-</div>
-<div style="background:#0d1828;border:1px solid #ffcc00;border-radius:14px;padding:14px;margin-top:12px">
-<b>⏳ Estado de tu pedido</b>
-<div class="step done" id="step1"><span>1</span> Pedido creado</div>
-<div class="step" id="step2"><span>2</span> Esperando que pagues con Yape</div>
-<div class="step" id="step3"><span>3</span> Esperando que Danilo confirme tu pago</div>
-<div class="step" id="step4"><span>4</span> Recarga completada 🎉</div>
-<div class="bar"><div class="barFill" id="progressBar"></div></div>
-<p id="progressText" style="text-align:center;font-weight:bold">0% - Elige tu paquete primero</p>
-</div>
-</div>
-
-<a class="wsp" href="https://wa.me/51924883886?text=Hola%20Danilo%20necesito%20ayuda">💬</a>
+<a class="wsp" href="https://wa.me/51924883886?text=Hola%20Danilo%20quiero%20hacer%20un%20pedido">💬</a>
 <div class="nav">
 <div class="on" id="navShop" onclick="showTab('shop')">🏠<br>Tienda</div>
 <div id="navCart" onclick="showTab('cart')">🛒<br>Carrito <span id="cartCount"></span></div>
-<div id="navOrders" onclick="showTab('orders')">📦<br>Compras</div>
+<div id="navOrders" onclick="showTab('orders')">📦<br>Cómo pedir</div>
 <div id="navAccount" onclick="showTab('account')">👤<br>Mi cuenta</div>
 </div>
 
 <script>
-var ADMIN_PIN = "152369";
 var YAPE_NUMBER = "924883886";
 var YAPE_NAME = "Danilo Quispe Mañaccasa";
-var compImage = '';
-var IS_ADMIN = window.location.search.indexOf('admin=152369') !== -1;
 var products=[
 {id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'FREE FIRE',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
 {id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'BLOOD STRIKE',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
@@ -185,30 +126,22 @@ var products=[
 {id:'cr',title:'CRUNCHYROLL',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'32c84ba9513b1e07fc0fd6905814e900.jpg',price:'S/ 6.00',stock:'En stock 24',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Mega Fan - 30 Dias',6]]},
 {id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',game:'STREAMING',pkgs:[['Perfil Individual - 30 Dias',4]]}
 ];
-var cur=null, sel=null, verified=false, verifiedNick='', currentOrder=null;
+var cur=null, sel=null, verified=false, verifiedNick='';
 var cart = JSON.parse(localStorage.getItem('canserbero_cart')||'[]');
-var orders = JSON.parse(localStorage.getItem('canserbero_orders')||'[]');
 function saveCart(){localStorage.setItem('canserbero_cart',JSON.stringify(cart));updateCartBadge();}
-function saveOrders(){localStorage.setItem('canserbero_orders',JSON.stringify(orders));}
 function updateCartBadge(){document.getElementById('cartCount').innerText = cart.length? '('+cart.length+')':'';}
-function previewComp(e){
-var f=e.target.files[0]; if(!f) return;
-var r=new FileReader();
-r.onload=function(ev){compImage=ev.target.result; var img=document.getElementById('compPreview'); img.src=compImage; img.style.display='block'; document.getElementById('compOk').style.display='block';};
-r.readAsDataURL(f);
-}
 function showTab(tab){
-document.getElementById('detail').classList.remove('active');document.getElementById('checkout').classList.remove('active');
+document.getElementById('detail').classList.remove('active');
 document.getElementById('home').classList.remove('hidden');
 document.getElementById('shopView').style.display = tab=='shop'?'block':'none';
 document.getElementById('cartView').style.display = tab=='cart'?'block':'none';
 document.getElementById('ordersView').style.display = tab=='orders'?'block':'none';
 document.getElementById('accountView').style.display = tab=='account'?'block':'none';
-document.getElementById('pageTitle').innerText = tab=='shop'?'Todos los productos':tab=='cart'?'Mi Carrito':tab=='orders'?'Mis Compras':'Mi Cuenta';
+document.getElementById('pageTitle').innerText = tab=='shop'?'Todos los productos':tab=='cart'?'Mi Carrito':tab=='orders'?'Cómo pedir':'Mi Cuenta';
 var ids=['navShop','navCart','navOrders','navAccount']; for(var i=0;i<ids.length;i++) document.getElementById(ids[i]).classList.remove('on');
 if(tab=='shop') document.getElementById('navShop').classList.add('on');
 if(tab=='cart') {document.getElementById('navCart').classList.add('on'); renderCart();}
-if(tab=='orders') {document.getElementById('navOrders').classList.add('on'); renderOrders();}
+if(tab=='orders') document.getElementById('navOrders').classList.add('on');
 if(tab=='account') {document.getElementById('navAccount').classList.add('on'); document.getElementById('lastId').innerText = localStorage.getItem('canserbero_lastId')||'Ninguno'; document.getElementById('lastNick').innerText = localStorage.getItem('canserbero_lastNick')||'Ninguno';}
 window.scrollTo(0,0);
 }
@@ -217,31 +150,10 @@ var h=''; var total=0;
 if(cart.length==0){h='<p style="color:#8aa0b8;font-size:13px">Tu carrito está vacío.</p>';}
 for(var i=0;i<cart.length;i++){total+=cart[i].price; h+='<div class="cartItem"><div><b>'+cart[i].game+'</b><br><span style="font-size:12px;color:#8aa0b8">'+cart[i].name+'<br>ID: '+cart[i].id+' | Nick: '+cart[i].nick+'</span></div><b>S/ '+cart[i].price.toFixed(2)+'</b></div>';}
 document.getElementById('cartList').innerHTML=h;
-document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total a pagar con Yape</span><b>S/ '+total.toFixed(2)+'</b>':'';
+document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total a pagar</span><b>S/ '+total.toFixed(2)+'</b>':'';
 document.getElementById('cartBuyBtn').style.display = cart.length? 'block':'none';
 }
-function renderOrders(){
-var h=''; var ah='';
-if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras.</p>';}
-for(var i=orders.length-1;i>=0;i--){
-var o=orders[i]; var pct = o.status=='paid'?50:o.status=='done'?100:25;
-var txt = o.status=='paid'?'⏳ 50% - Esperando que Danilo confirme':o.status=='done'?'✅ 100% - Recarga completada':'📝 25% - Pedido creado';
-var col = o.status=='done'?'#00e676':'#ffcc00';
-h+='<div class="panel"><b>'+o.game+' - '+o.name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+o.id+' | Nick: '+o.nick+'<br>'+o.date+(o.yapeCode?' | Operación: '+o.yapeCode:'')+'</span>';
-if(o.comp){h+='<br><b style="font-size:12px">🧾 Comprobante:</b><br><img src="'+o.comp+'" style="width:100%;border-radius:10px;margin-top:6px">';}
-h+='<div class="bar"><div class="barFill" style="width:'+pct+'%"></div></div><b style="color:'+col+'">'+txt+'</b><br><b>S/ '+o.price.toFixed(2)+'</b></div>';
-if(o.status=='paid'){ ah+='<div class="panel" style="border-color:#ffcc00"><b>⚠️ PENDIENTE: '+o.game+' - '+o.name+'</b><br><span style="font-size:12px">ID: '+o.id+' | Nick: '+o.nick+' | S/ '+o.price+' | Op: '+(o.yapeCode||'sin código')+'</span>'+(o.comp?'<br><img src="'+o.comp+'" style="width:100%;border-radius:10px;margin-top:6px">':'')+'</div>'; }
-}
-document.getElementById('ordersList').innerHTML=h;
-if(IS_ADMIN){
-document.getElementById('adminPanel').style.display='block';
-document.getElementById('adminList').innerHTML = ah || '<p style="font-size:12px;color:#8aa0b8">No hay pagos pendientes en este celular. Los pedidos de clientes llegan por WhatsApp.</p>';
-} else {
-document.getElementById('adminPanel').style.display='none';
-}
-}
 function clearCart(){cart=[];saveCart();renderCart();}
-function copyYape(){navigator.clipboard.writeText(YAPE_NUMBER); alert('✅ Número copiado: '+YAPE_NUMBER+' - '+YAPE_NAME);}
 function addToCart(){
 if(!verified){alert('Primero verifica tu ID');return;}
 if(!sel){alert('Elige un paquete');return;}
@@ -251,67 +163,12 @@ saveCart(); alert('✅ Agregado al Carrito'); showTab('cart');
 }
 function openCheckoutCart(){
 if(cart.length==0) return;
-var total=0; var html='';
-for(var i=0;i<cart.length;i++){total+=cart[i].price; html+='<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #1a2a3f"><span>'+cart[i].game+' - '+cart[i].name+'<br><small style="color:#8aa0b8">ID: '+cart[i].id+' | Nick: '+cart[i].nick+'</small></span><b>S/ '+cart[i].price.toFixed(2)+'</b></div>';}
-html+='<div style="display:flex;justify-content:space-between;margin-top:10px"><span>Total a Yapear a '+YAPE_NAME+'</span><b style="color:#00e676;font-size:18px">S/ '+total.toFixed(2)+'</b></div>';
-document.getElementById('checkoutInfo').innerHTML=html;
-currentOrder={type:'cart',total:total,items:cart.slice()};
-document.getElementById('home').classList.add('hidden'); document.getElementById('checkout').classList.add('active');
-setProgress(25,'Pedido creado, falta pagar con Yape');
-setTimeout(function(){document.getElementById('yapeSection').scrollIntoView({behavior:'smooth',block:'start'});},400);
-}
-function setProgress(pct,txt){
-document.getElementById('progressBar').style.width=pct+'%';
-document.getElementById('progressText').innerText=pct+'% - '+txt;
-document.getElementById('step1').classList.add('done');
-if(pct>=50) document.getElementById('step2').classList.add('done');
-if(pct>=75) document.getElementById('step3').classList.add('done');
-if(pct>=100) document.getElementById('step4').classList.add('done');
-}
-function iPaid(){
-var code=document.getElementById('yapeCode').value.trim();
-if(!code){alert('❌ Escribe tu Nro. de operación de Yape, es obligatorio para que Danilo te confirme. Está en tu Yape después de pagar.');return;}
-if(!compImage){ if(!confirm('¿Quieres enviar sin foto? Te recomiendo subir tu captura antes. Igual en WhatsApp le vas a poder mandar la foto. ¿Seguir?')) return; }
-var msg=''; var total=0;
-if(currentOrder && currentOrder.type=='cart'){
-  msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
-  for(var i=0;i<currentOrder.items.length;i++){
-    var it=currentOrder.items[i];
-    total+=it.price;
-    msg+='🎮 '+encodeURIComponent(it.game)+' - '+encodeURIComponent(it.name)+'%0A';
-    msg+='🆔 ID: '+encodeURIComponent(it.id)+'%0A';
-    msg+='👤 Nick: '+encodeURIComponent(it.nick)+'%0A';
-    msg+='💰 S/ '+it.price.toFixed(2)+'%0A%0A';
-    orders.push({game:it.game,name:it.name,price:it.price,id:it.id,nick:it.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code,comp:compImage});
-  }
-  saveOrders(); cart=[]; saveCart();
-} else if(currentOrder){
-  total=currentOrder.price;
-  msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
-  msg+='🎮 '+encodeURIComponent(currentOrder.game)+' - '+encodeURIComponent(currentOrder.name)+'%0A';
-  msg+='🆔 ID: '+encodeURIComponent(currentOrder.id)+'%0A';
-  msg+='👤 Nick: '+encodeURIComponent(currentOrder.nick)+'%0A';
-  msg+='💰 Total: S/ '+total.toFixed(2)+'%0A%0A';
-  orders.push({game:currentOrder.game,name:currentOrder.name,price:currentOrder.price,id:currentOrder.id,nick:currentOrder.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code,comp:compImage});
-  saveOrders();
-}
-msg+='🧾 *Nro. Operación Yape: '+encodeURIComponent(code)+'*%0A';
-msg+='✅ Ya pagué, te adjunto mi comprobante aquí abajo 👇';
-setProgress(50,'Esperando que Danilo confirme tu Yape');
-compImage=''; document.getElementById('compPreview').style.display='none'; document.getElementById('compOk').style.display='none'; document.getElementById('compFile').value='';
-showTab('orders');
+var total=0; var msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
+for(var i=0;i<cart.length;i++){total+=cart[i].price; msg+='🎮 '+encodeURIComponent(cart[i].game)+' - '+encodeURIComponent(cart[i].name)+'%0A🆔 ID: '+encodeURIComponent(cart[i].id)+'%0A👤 Nick: '+encodeURIComponent(cart[i].nick)+'%0A💰 S/ '+cart[i].price.toFixed(2)+'%0A%0A';}
+msg+='💰 *TOTAL: S/ '+total.toFixed(2)+'*%0A';
+msg+='💜 Ya yapeé a Danilo Quispe Mañaccasa - 924 883 886, te mando mi captura 👇';
 window.open('https://wa.me/51924883886?text='+msg,'_blank');
-alert('✅ Listo! Se abrió tu WhatsApp con tu pedido.\n1. Dale a ENVIAR\n2. Ahí mismo adjunta tu captura de Yape\nDanilo te va a confirmar.');
 }
-function confirmAllPending(){
-if(!IS_ADMIN){alert('No tienes acceso');return;}
-var found=false;
-for(var i=0;i<orders.length;i++){ if(orders[i].status=='paid'){orders[i].status='done'; found=true;} }
-if(!found){alert('No hay pagos pendientes en este celular. Recuerda: los pedidos de clientes llegan por WhatsApp.');return;}
-saveOrders(); renderOrders();
-alert('✅ PAGO CONFIRMADO! La barra ya está en 100%');
-}
-function closeCheckout(){document.getElementById('checkout').classList.remove('active');document.getElementById('home').classList.remove('hidden');showTab('shop');}
 function render(list){var h='';for(var i=0;i<list.length;i++){var p=list[i];h+='<div class="card" onclick="openP(\''+p.id+'\')"><div class="img"><img src="'+p.img+'"><span class="badge">★ TOP</span><span class="cat">'+p.cat+'</span></div><div class="info"><b>'+p.title+'</b><small>'+p.sub+'</small><div class="row"><span>ENTREGA</span><span>'+p.ent+'</span></div><div class="row"><span>DURACION</span><span>'+p.dur+'</span></div><div class="price">'+p.price+'</div><div class="stock">● '+p.stock+'</div><button class="btn">🛒 Comprar</button></div></div>';}document.getElementById('grid').innerHTML=h;}
 function filterCat(c,el){var btns=document.querySelectorAll('.cats button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');el.classList.add('on');if(c=='all')render(products);else{var f=[];for(var j=0;j<products.length;j++)if(products[j].cat==c)f.push(products[j]);render(f);}}
 function goToPrices(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -350,14 +207,15 @@ function buyNow(){
 if(!verified){alert('Primero verifica tu ID');return;}
 if(!sel){alert('Elige un paquete');return;}
 var id=document.getElementById('playerId').value;
-currentOrder={type:'single',game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick};
-document.getElementById('checkoutInfo').innerHTML='<div style="display:flex;justify-content:space-between"><span>'+cur.title+' - '+sel[0]+'<br><small style="color:#8aa0b8">ID: '+id+' | Nick: '+verifiedNick+'</small></span><b>S/ '+sel[1].toFixed(2)+'</b></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Total a Yapear a '+YAPE_NAME+'</span><b style="color:#00e676;font-size:18px">S/ '+sel[1].toFixed(2)+'</b></div>';
-document.getElementById('home').classList.add('hidden'); document.getElementById('detail').classList.remove('active'); document.getElementById('checkout').classList.add('active');
-setProgress(25,'Pedido creado, falta pagar con Yape');
-setTimeout(function(){document.getElementById('yapeSection').scrollIntoView({behavior:'smooth',block:'start'});},400);
+var msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
+msg+='🎮 '+encodeURIComponent(cur.title)+' - '+encodeURIComponent(sel[0])+'%0A';
+msg+='🆔 ID: '+encodeURIComponent(id)+'%0A';
+msg+='👤 Nick: '+encodeURIComponent(verifiedNick)+'%0A';
+msg+='💰 Total: S/ '+sel[1].toFixed(2)+'%0A%0A';
+msg+='💜 Ya yapeé a Danilo Quispe Mañaccasa - 924 883 886, te mando mi captura 👇';
+window.open('https://wa.me/51924883886?text='+msg,'_blank');
 }
 render(products); updateCartBadge();
-if(IS_ADMIN){ showTab('orders'); }
 </script>
 </body>
 </html>
