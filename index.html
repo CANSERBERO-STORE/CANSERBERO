@@ -1,77 +1,31 @@
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CANSERBERO STORE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#070b14;color:#fff;padding-bottom:90px}
-.top{padding:15px}.top h1{font-size:22px}.top p{color:#8a93a8;font-size:12px}
-.adminBtn{position:absolute;top:15px;right:15px;background:#1a2233;border:1px solid #333;color:#aaa;font-size:10px;padding:6px 10px;border-radius:20px;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#0e1526;border:1px solid #1e2a44;border-radius:16px;overflow:hidden;cursor:pointer}
-.banner{height:115px;position:relative;overflow:hidden}.banner img{width:100%;height:100%;object-fit:cover}
-.banner .titulo{position:absolute;bottom:8px;left:8px;font-weight:900;font-size:14px;text-shadow:0 2px 8px #000;z-index:2}
-.info{padding:10px}.info h3{font-size:13px}.info p{font-size:10px;color:#8a93a8}
-.precio{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.precio b{color:#00ff88;font-size:15px}
-.btn{background:#0066ff;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:11px;cursor:pointer}
-.detalle{display:none;padding:15px}.detalle.act{display:block}
-.back{background:#1a2233;border:none;color:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;margin-bottom:12px}
-.hero{height:170px;border-radius:16px;overflow:hidden;position:relative}.hero img{width:100%;height:100%;object-fit:cover}.hero div{position:absolute;bottom:12px;left:12px;font-size:22px;font-weight:900;text-shadow:0 2px 10px #000}
-.paquetes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.paq{background:#0e1526;border:1px solid #1e2a44;border-radius:12px;padding:12px;cursor:pointer}.paq.sel{border-color:#0066ff;background:#0a2a55}.paq b{font-size:12px}.paq span{float:right;color:#00ff88;font-weight:bold}
-.resumen{background:#0e1526;border:1px solid #1e2a44;border-radius:14px;padding:14px;margin-top:20px}
-.resumen input{width:100%;padding:12px;background:#070b14;border:1px solid #23304a;border-radius:10px;color:#fff;margin:8px 0}
-.comprar{width:100%;background:#0066ff;color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;cursor:pointer}
-.pagoBox{background:#6a0dad;border:1px solid #a855f7;border-radius:16px;padding:16px;margin-top:20px;text-align:center}
-.pagoBox img{width:220px;max-width:100%;border-radius:12px;background:#fff;padding:8px;margin:10px auto;display:block}
-.pagoBox .monto{font-size:26px;font-weight:900;color:#00ff88}
-.subir{border:2px dashed #7c3aed;background:#1a0a2a;padding:16px;border-radius:12px;margin-top:12px;text-align:center;cursor:pointer;display:block}
-.subir input{display:none}.subir img{width:100%;max-width:280px;border-radius:10px;margin-top:10px}
-.trackBox{background:#0e1526;border:1px solid #1e2a44;border-radius:16px;padding:18px;margin-top:20px;text-align:center;display:none}
-.barraFondo{background:#1a2233;height:16px;border-radius:20px;overflow:hidden;margin:14px 0}
-.barra{height:100%;width:50%;background:linear-gradient(90deg,#7c3aed,#ffaa00);border-radius:20px;transition:width .8s}
-.barra.cargando{animation:cargar 1.2s infinite}
-@keyframes cargar{0%{opacity:.6}50%{opacity:1}100%{opacity:.6}}
-.pedidoCard{background:#0e1526;border:1px solid #1e2a44;border-radius:14px;padding:14px;margin-bottom:12px}
-.pedidoCard img{width:100%;border-radius:10px;margin-top:8px}
-.estado{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}.pendiente{background:#ffaa00;color:#000}.confirmado{background:#00ff88;color:#000}
-.btnConfirm{background:#00ff88;color:#000;border:none;padding:10px;border-radius:10px;width:100%;font-weight:bold;margin-top:10px;cursor:pointer}
-.btnEntregado{background:#0066ff;color:#fff;border:none;padding:10px;border-radius:10px;width:100%;font-weight:bold;margin-top:8px;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px solid #1e2a44;display:flex;justify-content:space-around;padding:10px 0 15px;font-size:10px;text-align:center;color:#8a93a8}.nav b{color:#fff;display:block;font-size:16px}
-.wa{position:fixed;bottom:85px;right:15px;background:#25D366;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none}
+body{background:#111;color:white;font-family:sans-serif;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#222;border-radius:15px;padding:10px}
+.card img{width:100%;border-radius:10px}
 </style>
 </head>
 <body>
-<div id="tienda">
-<button class="adminBtn" onclick="abrirAdmin()">🔐 Panel Admin</button>
-<div class="top"><h1>Todos los productos</h1><p>Selección CANSERBERO • Pago con Yape</p></div>
+<h1>CANSERBERO STORE</h1>
 <div class="grid">
-<div class="card" onclick="abrir('ff')"><div class="banner"><img src="freefire.jpg"><div class="titulo">FREE FIRE</div></div><div class="info"><h3>FREE FIRE +10%</h3><p>DIAMANTES</p><div class="precio"><b>Desde S/ 3.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('prime')"><div class="banner"><img src="prime.jpg"><div class="titulo">PRIME VIDEO</div></div><div class="info"><h3>PRIME VIDEO</h3><p>30 DÍAS</p><div class="precio"><b>S/ 8.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('disney')"><div class="banner"><img src="disney.jpg"><div class="titulo">DISNEY + ESPN</div></div><div class="info"><h3>DISNEY + ESPN</h3><p>30 DÍAS</p><div class="precio"><b>S/ 14.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('bs')"><div class="banner"><img src="blood.jpg"><div class="titulo">BLOOD STRIKE</div></div><div class="info"><h3>BLOOD STRIKE</h3><p>GOLD</p><div class="precio"><b>Desde S/ 3.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('ml')"><div class="banner"><img src="ml.jpg"><div class="titulo">MOBILE LEGENDS</div></div><div class="info"><h3>MOBILE LEGENDS</h3><p>DIAMANTES</p><div class="precio"><b>Desde S/ 6.50</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('pubg')"><div class="banner"><img src="pubg.jpg"><div class="titulo">PUBG MOBILE</div></div><div class="info"><h3>PUBG MOBILE</h3><p>UC</p><div class="precio"><b>Desde S/ 4.30</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('far')"><div class="banner"><img src="farlight.jpg"><div class="titulo">FARLIGHT 84</div></div><div class="info"><h3>FARLIGHT 84</h3><p>DIAMANTES</p><div class="precio"><b>Desde S/ 4.40</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('netflix')"><div class="banner"><img src="netflix.jpg"><div class="titulo">NETFLIX</div></div><div class="info"><h3>NETFLIX</h3><p>30 DÍAS</p><div class="precio"><b>S/ 13.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('spotify')"><div class="banner"><img src="spotify.jpg"><div class="titulo">SPOTIFY</div></div><div class="info"><h3>SPOTIFY</h3><p>CUENTA COMPLETA</p><div class="precio"><b>S/ 18.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('yt')"><div class="banner"><img src="youtube.jpg"><div class="titulo">YOUTUBE PREMIUM</div></div><div class="info"><h3>YOUTUBE PREMIUM</h3><p>30 DÍAS</p><div class="precio"><b>S/ 11.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('crunchy')"><div class="banner"><img src="crunchy.jpg"><div class="titulo">CRUNCHYROLL</div></div><div class="info"><h3>CRUNCHYROLL</h3><p>MEGA FAN</p><div class="precio"><b>S/ 6.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('canva')"><div class="banner"><img src="canva.jpg"><div class="titulo">CANVA PRO</div></div><div class="info"><h3>CANVA PRO</h3><p>PERFIL</p><div class="precio"><b>S/ 4.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('directv')"><div class="banner"><img src="directv.jpg"><div class="titulo">DIRECTV GO</div></div><div class="info"><h3>DIRECTV GO</h3><p>30 DÍAS</p><div class="precio"><b>S/ 12.00</b><button class="btn">Comprar</button></div></div></div>
-<div class="card" onclick="abrir('movistar')"><div class="banner"><img src="movistar.jpg"><div class="titulo">MOVISTAR PLAY</div></div><div class="info"><h3>MOVISTAR PLAY</h3><p>30 DÍAS</p><div class="precio"><b>S/ 10.00</b><button class="btn">Comprar</button></div></div></div>
+<div class="card"><img src="9a8f52c629fa0de987c5547232161a37.jpg"><p>FREE FIRE</p></div>
+<div class="card"><img src="d21e955782392ca12fff2e14b82d5854.jpg"><p>NETFLIX</p></div>
+<div class="card"><img src="6d9bce26110c46ef8e1e4cf33543b32e.jpg"><p>MOBILE LEGENDS</p></div>
+<div class="card"><img src="04131627f664fc5001ff68f099f2935c.jpg"><p>DIRECTV GO</p></div>
+<div class="card"><img src="dae459bb420479fe8323b411f9b02a13.jpg"><p>CANVA</p></div>
+<div class="card"><img src="77046bbd1600acc2b3cf90b7f09249ea.jpg"><p>DISNEY+</p></div>
+<div class="card"><img src="4bc87b687e8c852842b84d0e2da21d39.jpg"><p>SPOTIFY</p></div>
+<div class="card"><img src="22fc8e8221fdf6d4cfd4839afc0618cb.jpg"><p>PRIME VIDEO</p></div>
+<div class="card"><img src="32c84ba9513b1e07fc0fd6905814e900.jpg"><p>CRUNCHYROLL</p></div>
+<div class="card"><img src="4a82b26a321ca4931279f12bebe7f61b.jpg"><p>PUBG</p></div>
+<div class="card"><img src="901a182cab56b9da80a024d8b13f04e9.jpg"><p>MOVISTAR PLAY</p></div>
+<div class="card"><img src="ca73ad9c.jpg"><p>BLOOD STRIKE</p></div>
+<div class="card"><img src="eaadb052422179016c3020a844d83785.jpg"><p>FARLIGHT 84</p></div>
 </div>
-</div>
-<div id="detalle" class="detalle"><button class="back" onclick="volver()">← Volver</button><div id="detalleContenido"></div></div>
-<div id="admin" class="detalle"><button class="back" onclick="volver()">← Volver a tienda</button><h2>🔐 Panel Admin</h2><p style="color:#aaa;font-size:13px;margin:8px 0">Confirma cuando te llegue el Yape y la barra del cliente se completará.</p><div id="listaPedidos"></div></div>
-<a class="wa" href="https://wa.me/51924883886" target="_blank">💬</a>
-<div class="nav"><div onclick="volver()"><b>🏠</b>Tienda</div><div onclick="verMiPedido()"><b>📦</b>Mi Pedido</div><div onclick="abrirAdmin()"><b>🔐</b>Admin</div><div><b>👤</b>Cuenta</div></div>
-<script>
-let productos={ff:{titulo:"FREE FIRE",img:"freefire.jpg",paquetes:[["100 + 10 Diamantes","3.00"],["310 + 31 Diamantes","9.00"],["520 + 52 Diamantes","14.00"],["1060 + 106 Diamantes","26.00"],["2180 + 218 Diamantes","48.00"],["5600 + 560 Diamantes","118.00"]],idLabel:"ID del jugador"},bs:{titulo:"BLOOD STRIKE",img:"blood.jpg",paquetes:[["100 + 5 Golds","3.00"],["300 + 20 Golds","9.60"],["500 + 40 Golds","15.30"],["1000 + 100 Golds","29.00"]],idLabel:"ID del jugador"},ml:{titulo:"MOBILE LEGENDS",img:"ml.jpg",paquetes:[["156 + 16 Diamantes","9.80"],["625 + 81 Diamantes","36.00"],["Pase Semanal (220)","6.50"]],idLabel:"ID del jugador"},pubg:{titulo:"PUBG MOBILE",img:"pubg.jpg",paquetes:[["60 UC","4.30"],["325 UC","19.20"],["660 UC","38.40"]],idLabel:"ID del jugador"},far:{titulo:"FARLIGHT 84",img:"farlight.jpg",paquetes:[["100 Diamonds","4.40"],["330 Diamonds","12.00"],["880 Diamonds","32.00"]],idLabel:"ID del jugador"},prime:{titulo:"PRIME VIDEO",img:"prime.jpg",paquetes:[["PERFIL - 30 DÍAS","8.00"]],idLabel:"Correo"},disney:{titulo:"DISNEY + ESPN",img:"disney.jpg",paquetes:[["PERFIL - 30 DÍAS","14.00"]],idLabel:"Correo"},netflix:{titulo:"NETFLIX",img:"netflix.jpg",paquetes:[["PERFIL - 30 DÍAS","13.00"]],idLabel:"Correo"},spotify:{titulo:"SPOTIFY",img:"spotify.jpg",paquetes:[["CUENTA COMPLETA - 30 DÍAS","18.00"]],idLabel:"Correo"},yt:{titulo:"YOUTUBE PREMIUM",img:"youtube.jpg",paquetes:[["PERFIL - 30 DÍAS","11.00"]],idLabel:"Correo"},crunchy:{titulo:"CRUNCHYROLL",img:"crunchy.jpg",paquetes:[["PERFIL - 30 DÍAS","6.00"]],idLabel:"Correo"},canva:{titulo:"CANVA PRO",img:"canva.jpg",paquetes:[["PERFIL INDIVIDUAL","4.00"]],idLabel:"Correo"},directv:{titulo:"DIRECTV GO",img:"directv.jpg",paquetes:[["PERFIL - 30 DÍAS","12.00"]],idLabel:"Correo"},movistar:{titulo:"MOVISTAR PLAY",img:"movistar.jpg",paquetes:[["PERFIL - 30 DÍAS","10.00"]],idLabel:"Correo"}};
-let seleccionado=null,seleccionadoPrecio="",prodActual=null,fotoComprobante="";
-let pedidos=JSON.parse(localStorage.getItem('pedidos_canserbero')||'[]');
-let miPedidoId=localStorage.getItem('miPedidoId_canserbero')||null;
-let intervaloBarra=null;
-function abrir(id){prodActual=id;seleccionado=null;seleccionadoPrecio="";fotoComprobante="";let p=productos[id];let html=`<div class="hero"><img src="${p.img}"><div>${p.titulo}</div></div><h4 style="margin:15px 0 10px">PAQUETES</h4><div class="paquetes">`;p.paquetes.forEach(pa=>{html+=`<div class="paq" onclick="elegir(this,'${pa[0]}','${pa[1]}')"><b>${pa[0]}</b><span>S/ ${pa[1]}</span></div>`});html+=`</div><div class="resumen"><h3>🛒 Resumen</h3><p style="font-size:12px;color:#8a93a8;margin-top:10px">1️⃣ Ingresa tu ${p.idLabel}</p><input id="userId" placeholder="${p.idLabel}"><div style="background:#070b14;padding:12px;border-radius:10px;font-size:13px" id="selTexto">Elige una opción.</div><p style="display:flex;justify-content:space-between;margin-top:12px">Total <b id="totalTxt">—</b></p><button class="comprar" onclick="irAPagar()">💜 P
+</body>
+</html>
