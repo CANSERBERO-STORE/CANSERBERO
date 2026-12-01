@@ -49,4 +49,44 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <p style="font-size:12px;color:#8aa0b8">1. Ingresa tu ID</p>
 <input id="playerId" placeholder="ID del jugador / Correo si es Streaming">
 <p style="font-size:12px;color:#8aa0b8">2. Selecciona tu producto</p>
-<div id="selBox" style="background:#050a12
+<div id="selBox" style="background:#050a12;padding:12px;border-radius:10px;font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="total">S/ 0.00</b></div>
+<button class="buy" onclick="buyNow()">⚡ Comprar ahora</button>
+</div>
+</div>
+
+<a class="wsp" href="https://wa.me/51924883886?text=Hola%20CANSERBERO%20STORE">💬</a>
+<div class="nav"><div class="on">🏠<br>Tienda</div><div>🛒<br>Carrito</div><div>📦<br>Compras</div><div>👤<br>Mi cuenta</div></div>
+
+<script>
+var products=[
+{id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
+{id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
+{id:'ml',title:'MOBILE LEGENDS',sub:'DIAMANTES Y PAQUETES',cat:'Juegos',img:'6d9bce26110c46ef8e1e4cf33543b32e.jpg',price:'S/ 6.50',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['Pase Semanal (220)',6.5],['Pase Crepuscular',30.8],['156 + 16 Diamantes',9.8],['234 + 23 Diamantes',13.9],['625 + 81 Diamantes',36],['1860 + 335 Diamantes',102.5],['3099 + 589 Diamantes',170.5],['4649 + 883 Diamantes',255.8]]},
+{id:'pubg',title:'PUBG MOBILE',sub:'UC',cat:'Juegos',img:'4a82b26a321ca4931279f12bebe7f61b.jpg',price:'S/ 4.30',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['60 UC',4.3],['325 UC',19.2],['660 UC',38.4],['1800 UC',87],['3850 UC',171],['8100 UC',331]]},
+{id:'far',title:'FARLIGHT 84',sub:'DIAMANTES',cat:'Juegos',img:'eaadb052422179016c3020a844d83785.jpg',price:'S/ 4.40',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',pkgs:[['100 Diamonds',4.4],['165 Diamonds',6.5],['220 Diamonds',8.8],['330 Diamonds',12],['880 Diamonds',32],['2240 Diamonds',75.4],['4700 Diamonds',146.3]]},
+{id:'net',title:'NETFLIX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'d21e955782392ca12fff2e14b82d5854.jpg',price:'S/ 13.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',13]]},
+{id:'dis',title:'DISNEY + ESPN',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'77046bbd1600acc2b3cf90b7f09249ea.jpg',price:'S/ 14.00',stock:'En stock 18',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',14]]},
+{id:'prime',title:'PRIME VIDEO',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'22fc8e8221fdf6d4cfd4839afc0618cb.jpg',price:'S/ 8.00',stock:'En stock 25',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',8]]},
+{id:'dtv',title:'DIRECTV GO + LIGA 1 MAX',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'04131627f664fc5001ff68f099f2935c.jpg',price:'S/ 17.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',17]]},
+{id:'spo',title:'SPOTIFY',sub:'ACCESO INDIVIDUAL',cat:'Streaming',img:'4bc87b687e8c852842b84d0e2da21d39.jpg',price:'S/ 18.00',stock:'En stock 2',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Cuenta Completa - 30 Dias',18]]},
+{id:'yt',title:'YOUTUBE PREMIUM',sub:'ACTIVACION',cat:'Streaming',img:'355fa2ddef4ca11c10760335b49f2196.jpg',price:'S/ 11.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Premium - 30 Dias',11]]},
+{id:'mov',title:'MOVISTAR PLAY',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'901a182cab56b9da80a024d8b13f04e9.jpg',price:'S/ 16.00',stock:'En stock',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Perfil - 30 Dias',16]]},
+{id:'cr',title:'CRUNCHYROLL',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'32c84ba9513b1e07fc0fd6905814e900.jpg',price:'S/ 6.00',stock:'En stock 24',dur:'30 DIAS',ent:'AUTOMATICA',pkgs:[['Mega Fan - 30 Dias',6]]},
+{id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',pkgs:[['Perfil Individual - 30 Dias',4]]}
+];
+var cur=null, sel=null;
+function render(list){
+var h='';
+for(var i=0;i<list.length;i++){var p=list[i];h+='<div class="card" onclick="openP(\''+p.id+'\')"><div class="img"><img src="'+p.img+'"><span class="badge">★ TOP</span><span class="cat">'+p.cat+'</span></div><div class="info"><b>'+p.title+'</b><small>'+p.sub+'</small><div class="row"><span>ENTREGA</span><span>'+p.ent+'</span></div><div class="row"><span>DURACION</span><span>'+p.dur+'</span></div><div class="price">'+p.price+'</div><div class="stock">● '+p.stock+'</div><button class="btn">🛒 Comprar</button></div></div>';}
+document.getElementById('grid').innerHTML=h;
+}
+function filterCat(c,el){var btns=document.querySelectorAll('.cats button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');el.classList.add('on');if(c=='all')render(products);else{var f=[];for(var j=0;j<products.length;j++)if(products[j].cat==c)f.push(products[j]);render(f);}}
+function openP(id){for(var i=0;i<products.length;i++)if(products[i].id==id)cur=products[i];sel=null;document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('active');document.getElementById('dImg').src=cur.img;document.getElementById('dTitle').innerText=cur.title;document.getElementById('dSub').innerText=cur.sub;document.getElementById('total').innerText='S/ 0.00';document.getElementById('selBox').innerText='Aún no eliges un paquete';document.getElementById('playerId').value='';var h='';for(var k=0;k<cur.pkgs.length;k++){h+='<div class="pkg" onclick="selectPkg('+k+',this)"><div><b>'+cur.pkgs[k][0]+'</b><br><small>Entrega automática</small></div><div class="pr">S/ '+cur.pkgs[k][1].toFixed(2)+'</div></div>';}document.getElementById('pkgs').innerHTML=h;window.scrollTo(0,0);}
+function selectPkg(i,el){var all=document.querySelectorAll('.pkg');for(var x=0;x<all.length;x++)all[x].classList.remove('sel');el.classList.add('sel');sel=cur.pkgs[i];document.getElementById('selBox').innerHTML='<b>'+sel[0]+'</b> - S/ '+sel[1].toFixed(2);document.getElementById('total').innerText='S/ '+sel[1].toFixed(2);}
+function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');}
+function buyNow(){if(!sel){alert('Elige un paquete primero');return;}var id=document.getElementById('playerId').value||'Sin ID';var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID: '+id;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');}
+render(products);
+</script>
+</body>
+</html>
