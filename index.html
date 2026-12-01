@@ -34,12 +34,19 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 .goPrice{background:#ffcc00;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:bold;margin:10px 0;cursor:pointer}
 .panel{background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin:10px 0}
 .cartItem{display:flex;justify-content:space-between;background:#050a12;padding:12px;border-radius:10px;margin-bottom:8px}
+.bar{height:14px;background:#1a2a3f;border-radius:20px;overflow:hidden;margin:10px 0}
+.barFill{height:100%;background:linear-gradient(90deg,#00c853,#00e676);width:0%;transition:width 1s}
+.qrBox{background:#fff;border-radius:16px;padding:14px;text-align:center;color:#000;margin:12px 0}
+.qrBox img{width:230px;max-width:100%;border-radius:12px}
+.yapeNum{background:#5b2d8e;color:#fff;padding:12px;border-radius:12px;text-align:center;font-size:20px;font-weight:bold;letter-spacing:1px}
+.step{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.step span{width:26px;height:26px;border-radius:50%;background:#1a2a3f;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step.done span{background:#00c853;color:#000;font-weight:bold}
 </style>
 </head>
 <body>
 <div id="home">
 <div class="top"><h1 id="pageTitle">Todos los productos</h1><p>CANSERBERO STORE</p></div>
-
 <div id="shopView">
 <div class="cats">
 <button class="on" onclick="filterCat('all',this)">Todos</button>
@@ -49,30 +56,32 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 <div class="grid" id="grid"></div>
 </div>
-
 <div id="cartView" style="display:none;padding:0 14px">
 <h3 style="color:#fff;font-size:16px">🛒 Tu Carrito</h3>
 <div id="cartList"></div>
 <div id="cartTotal" style="display:flex;justify-content:space-between;font-weight:bold;margin:10px 0"></div>
-<button class="buy" id="cartBuyBtn" onclick="buyCart()" style="display:none">⚡ Comprar todo por WhatsApp</button>
+<button class="buy" id="cartBuyBtn" onclick="openCheckoutCart()" style="display:none">💜 Pagar con Yape</button>
 <button onclick="clearCart()" style="background:transparent;color:#ff5252;border:1px solid #ff5252;width:100%;padding:10px;border-radius:10px;margin-top:8px">Vaciar carrito</button>
 </div>
-
 <div id="ordersView" style="display:none;padding:0 14px">
-<h3 style="color:#fff;font-size:16px">📦 Mis Compras</h3>
-<p style="font-size:12px;color:#8aa0b8">Aquí se guardan tus pedidos en este celular, sin crear cuenta.</p>
+<h3 style="color:#fff;font-size:16px">📦 Mis Compras - Estado de tu pago</h3>
+<p style="font-size:12px;color:#8aa0b8">Aquí ves tu barra de carga. Cuando yo confirme tu Yape, se llena al 100%.</p>
 <div id="ordersList"></div>
+<div class="panel" style="border-color:#ffcc00">
+<b>🔐 ¿Eres el dueño? Confirmar pago</b>
+<p style="font-size:12px;color:#8aa0b8">Solo tú puedes confirmar. Pon tu PIN para liberar el pedido.</p>
+<input id="adminPin" type="password" placeholder="PIN del dueño - por defecto 1234">
+<button onclick="confirmAllPending()" style="background:#00c853;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold">✅ CONFIRMAR QUE YA ME PAGÓ - LLENAR BARRA</button>
+<p style="font-size:11px;color:#8aa0b8;margin-top:6px">PIN por defecto: 1234 - Cámbialo abajo en el código donde dice ADMIN_PIN</p>
 </div>
-
+</div>
 <div id="accountView" style="display:none;padding:0 14px">
 <h3 style="color:#fff;font-size:16px">👤 Mi cuenta</h3>
-<div class="panel"><b>✅ No necesitas crear cuenta</b><p style="font-size:12px;color:#8aa0b8">En CANSERBERO STORE compras solo con tu ID y WhatsApp. Más rápido y sin contraseña.</p>
-<p style="font-size:13px">🆔 Último ID usado: <b id="lastId">Ninguno todavía</b></p>
-<p style="font-size:13px">👤 Último Nick: <b id="lastNick">Ninguno todavía</b></p>
-</div>
-<div class="panel"><b>🎧 Soporte</b><p style="font-size:12px;color:#8aa0b8">Si tu recarga no llegó, escríbenos con tu comprobante.</p>
-<a href="https://wa.me/51924883886?text=Hola%20necesito%20ayuda%20con%20mi%20pedido" style="display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold">💬 Hablar con Soporte</a></div>
-<div class="panel"><b>💳 Pagos</b><p style="font-size:12px;color:#8aa0b8">Yape / Plin / Transferencia<br>El número de Yape te lo pasamos por WhatsApp al confirmar tu pedido.</p></div>
+<div class="panel"><b>✅ Sin cuenta, sin contraseña</b><p style="font-size:12px;color:#8aa0b8">Compras solo con tu ID. Tu historial queda guardado en este celular.</p>
+<p style="font-size:13px">🆔 Último ID: <b id="lastId">Ninguno</b></p>
+<p style="font-size:13px">👤 Último Nick: <b id="lastNick">Ninguno</b></p></div>
+<div class="panel"><b>💳 Mi Yape</b><p style="font-size:12px;color:#8aa0b8">Para pagar, siempre usa este número:</p><div class="yapeNum">924 883 886 - CANSERBERO</div></div>
+<div class="panel"><b>🎧 Soporte</b><a href="https://wa.me/51924883886?text=Hola%20necesito%20ayuda%20con%20mi%20pedido" style="display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px">💬 Hablar con Soporte</a></div>
 </div>
 </div>
 
@@ -88,7 +97,6 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <input id="playerId" placeholder="Tu ID">
 <div id="zoneWrap" style="display:none">
 <input id="zoneId" placeholder="Zona / Server - Ej: ML: 1234">
-<p style="font-size:11px;color:#8aa0b8;margin:0">Mobile Legends: tu ID es como 123456789 (1234) - El número entre paréntesis es la Zona</p>
 </div>
 <button class="verifyBtn" id="verifyBtn" onclick="verifyID()">🔍 VERIFICAR ID - VER NICK</button>
 <div id="verifyResult" class="verifyBox"></div>
@@ -100,13 +108,44 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <div id="selBox" style="font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="total">S/ 0.00</b></div>
 <button class="addCart" onclick="addToCart()">🛒 Agregar al Carrito</button>
-<button class="buy" id="buyBtn" onclick="buyNow()">⚡ Comprar ahora</button>
-<p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID para ver tu nick</p>
+<button class="buy" id="buyBtn" onclick="buyNow()">💜 Pagar con Yape</button>
+<p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID</p>
 </div>
 </div>
 </div>
 
-<a class="wsp" href="https://wa.me/51924883886?text=Hola%20CANSERBERO%20STORE">💬</a>
+<!-- PANTALLA DE PAGO YAPE -->
+<div id="checkout" class="detail">
+<button class="back" onclick="closeCheckout()">← Volver</button>
+<h2>💜 Paga con Yape</h2>
+<div id="checkoutInfo" style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px"></div>
+<div class="qrBox">
+<b style="font-size:14px">ESCANEA ESTE QR CON YAPE</b><br>
+<img src="yape.jpg" onerror="this.src='https://via.placeholder.com/300x300?text=SUBE+TU+QR+yape.jpg'">
+<p style="font-size:12px;color:#666;margin:6px 0">Si no sale tu QR, sube tu foto de Yape con el nombre <b>yape.jpg</b> a GitHub</p>
+</div>
+<div class="yapeNum">📱 Yape: 924 883 886<br><span style="font-size:13px;font-weight:normal">Nombre: CANSERBERO STORE</span></div>
+<button onclick="copyYape()" style="background:#fff;color:#000;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px">📋 Copiar número de Yape</button>
+
+<div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:12px">
+<b>🧾 Paso 2: Confirma tu pago</b>
+<p style="font-size:12px;color:#8aa0b8">1. Yapea el monto exacto<br>2. Pon en descripción tu ID y tu Nick<br>3. Dale a "Ya pagué"</p>
+<input id="yapeCode" placeholder="Últimos 4 dígitos de tu Yape (opcional) Ej: 1234">
+<button onclick="iPaid()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:12px;font-weight:bold;font-size:15px">✅ YA PAGUÉ - VERIFICAR MI PAGO</button>
+</div>
+
+<div style="background:#0d1828;border:1px solid #ffcc00;border-radius:14px;padding:14px;margin-top:12px">
+<b>⏳ Estado de tu pedido</b>
+<div class="step done" id="step1"><span>1</span> Pedido creado</div>
+<div class="step" id="step2"><span>2</span> Esperando que pagues con Yape</div>
+<div class="step" id="step3"><span>3</span> Esperando que la tienda confirme tu pago</div>
+<div class="step" id="step4"><span>4</span> Recarga completada 🎉</div>
+<div class="bar"><div class="barFill" id="progressBar"></div></div>
+<p id="progressText" style="text-align:center;font-weight:bold">0% - Elige tu paquete primero</p>
+</div>
+</div>
+
+<a class="wsp" href="https://wa.me/51924883886?text=Hola%20necesito%20ayuda">💬</a>
 <div class="nav">
 <div class="on" id="navShop" onclick="showTab('shop')">🏠<br>Tienda</div>
 <div id="navCart" onclick="showTab('cart')">🛒<br>Carrito <span id="cartCount"></span></div>
@@ -115,6 +154,8 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 
 <script>
+var ADMIN_PIN = "1234"; // <-- CAMBIA TU PIN AQUI, EJ: "9876"
+var YAPE_NUMBER = "924883886";
 var products=[
 {id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'FREE FIRE',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
 {id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'BLOOD STRIKE',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
@@ -131,14 +172,14 @@ var products=[
 {id:'cr',title:'CRUNCHYROLL',sub:'ACCESO COMPARTIDO',cat:'Streaming',img:'32c84ba9513b1e07fc0fd6905814e900.jpg',price:'S/ 6.00',stock:'En stock 24',dur:'30 DIAS',ent:'AUTOMATICA',game:'STREAMING',pkgs:[['Mega Fan - 30 Dias',6]]},
 {id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',game:'STREAMING',pkgs:[['Perfil Individual - 30 Dias',4]]}
 ];
-var cur=null, sel=null, verified=false, verifiedNick='';
+var cur=null, sel=null, verified=false, verifiedNick='', currentOrder=null;
 var cart = JSON.parse(localStorage.getItem('canserbero_cart')||'[]');
 var orders = JSON.parse(localStorage.getItem('canserbero_orders')||'[]');
 function saveCart(){localStorage.setItem('canserbero_cart',JSON.stringify(cart));updateCartBadge();}
 function saveOrders(){localStorage.setItem('canserbero_orders',JSON.stringify(orders));}
 function updateCartBadge(){document.getElementById('cartCount').innerText = cart.length? '('+cart.length+')':'';}
 function showTab(tab){
-document.getElementById('detail').classList.remove('active');
+document.getElementById('detail').classList.remove('active');document.getElementById('checkout').classList.remove('active');
 document.getElementById('home').classList.remove('hidden');
 document.getElementById('shopView').style.display = tab=='shop'?'block':'none';
 document.getElementById('cartView').style.display = tab=='cart'?'block':'none';
@@ -149,43 +190,82 @@ var ids=['navShop','navCart','navOrders','navAccount']; for(var i=0;i<ids.length
 if(tab=='shop') document.getElementById('navShop').classList.add('on');
 if(tab=='cart') {document.getElementById('navCart').classList.add('on'); renderCart();}
 if(tab=='orders') {document.getElementById('navOrders').classList.add('on'); renderOrders();}
-if(tab=='account') {document.getElementById('navAccount').classList.add('on'); document.getElementById('lastId').innerText = localStorage.getItem('canserbero_lastId')||'Ninguno todavía'; document.getElementById('lastNick').innerText = localStorage.getItem('canserbero_lastNick')||'Ninguno todavía';}
+if(tab=='account') {document.getElementById('navAccount').classList.add('on'); document.getElementById('lastId').innerText = localStorage.getItem('canserbero_lastId')||'Ninguno'; document.getElementById('lastNick').innerText = localStorage.getItem('canserbero_lastNick')||'Ninguno';}
 window.scrollTo(0,0);
 }
 function renderCart(){
 var h=''; var total=0;
-if(cart.length==0){h='<p style="color:#8aa0b8;font-size:13px">Tu carrito está vacío. Elige un paquete y dale a "Agregar al Carrito".</p>';}
+if(cart.length==0){h='<p style="color:#8aa0b8;font-size:13px">Tu carrito está vacío.</p>';}
 for(var i=0;i<cart.length;i++){total+=cart[i].price; h+='<div class="cartItem"><div><b>'+cart[i].game+'</b><br><span style="font-size:12px;color:#8aa0b8">'+cart[i].name+'<br>ID: '+cart[i].id+' | Nick: '+cart[i].nick+'</span></div><b>S/ '+cart[i].price.toFixed(2)+'</b></div>';}
 document.getElementById('cartList').innerHTML=h;
-document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total</span><b>S/ '+total.toFixed(2)+'</b>':'';
+document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total a pagar con Yape</span><b>S/ '+total.toFixed(2)+'</b>':'';
 document.getElementById('cartBuyBtn').style.display = cart.length? 'block':'none';
 }
 function renderOrders(){
-var h=''; if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras. Cuando compres, aquí te van a aparecer.</p>';}
-for(var i=orders.length-1;i>=0;i--){h+='<div class="panel"><b>'+orders[i].game+' - '+orders[i].name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+orders[i].id+' | Nick: '+orders[i].nick+'<br>Fecha: '+orders[i].date+'</span><br><b>S/ '+orders[i].price.toFixed(2)+'</b> - <span style="color:#ffcc00">Pendiente por WhatsApp</span></div>';}
+var h=''; if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras.</p>';}
+for(var i=orders.length-1;i>=0;i--){
+var o=orders[i]; var pct = o.status=='paid'?50:o.status=='done'?100:25;
+var txt = o.status=='paid'?'⏳ 50% - Esperando confirmación de la tienda':o.status=='done'?'✅ 100% - Recarga completada': '📝 25% - Pedido creado, falta pagar';
+var col = o.status=='done'?'#00e676':'#ffcc00';
+h+='<div class="panel"><b>'+o.game+' - '+o.name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+o.id+' | Nick: '+o.nick+'<br>'+o.date+'</span><div class="bar"><div class="barFill" style="width:'+pct+'%"></div></div><b style="color:'+col+'">'+txt+'</b><br><b>S/ '+o.price.toFixed(2)+'</b></div>';
+}
 document.getElementById('ordersList').innerHTML=h;
 }
 function clearCart(){cart=[];saveCart();renderCart();}
+function copyYape(){navigator.clipboard.writeText(YAPE_NUMBER); alert('✅ Número de Yape copiado: '+YAPE_NUMBER);}
 function addToCart(){
 if(!verified){alert('Primero verifica tu ID');return;}
 if(!sel){alert('Elige un paquete');return;}
 var id=document.getElementById('playerId').value;
 cart.push({game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick});
-saveCart(); saveOrderLocal();
-alert('✅ Agregado al Carrito: '+sel[0]); showTab('cart');
+saveCart(); alert('✅ Agregado al Carrito'); showTab('cart');
 }
-function saveOrderLocal(){
-var id=document.getElementById('playerId').value;
-orders.push({game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick,date:new Date().toLocaleString('es-PE')});
-saveOrders();
-localStorage.setItem('canserbero_lastId',id); localStorage.setItem('canserbero_lastNick',verifiedNick);
-}
-function buyCart(){
+function openCheckoutCart(){
 if(cart.length==0) return;
-var msg='Hola CANSERBERO STORE, quiero comprar mi carrito:\n';
-for(var i=0;i<cart.length;i++){msg+='- '+cart[i].game+' - '+cart[i].name+' - S/ '+cart[i].price+' - ID: '+cart[i].id+' - Nick: '+cart[i].nick+'\n';}
-window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');
+var total=0; var html='';
+for(var i=0;i<cart.length;i++){total+=cart[i].price; html+='<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #1a2a3f"><span>'+cart[i].game+' - '+cart[i].name+'<br><small style="color:#8aa0b8">ID: '+cart[i].id+' | Nick: '+cart[i].nick+'</small></span><b>S/ '+cart[i].price.toFixed(2)+'</b></div>';}
+html+='<div style="display:flex;justify-content:space-between;margin-top:10px"><span>Total a Yapear</span><b style="color:#00e676;font-size:18px">S/ '+total.toFixed(2)+'</b></div>';
+document.getElementById('checkoutInfo').innerHTML=html;
+currentOrder={type:'cart',total:total,items:cart.slice()};
+document.getElementById('home').classList.add('hidden'); document.getElementById('checkout').classList.add('active');
+setProgress(25,'25% - Pedido creado, falta pagar con Yape'); window.scrollTo(0,0);
 }
+function setProgress(pct,txt){
+document.getElementById('progressBar').style.width=pct+'%';
+document.getElementById('progressText').innerText=pct+'% - '+txt;
+document.getElementById('step1').classList.add('done');
+if(pct>=50) document.getElementById('step2').classList.add('done');
+if(pct>=75) document.getElementById('step3').classList.add('done');
+if(pct>=100) document.getElementById('step4').classList.add('done');
+}
+function iPaid(){
+// Cliente dice que ya pagó -> 50%
+var code=document.getElementById('yapeCode').value;
+if(currentOrder && currentOrder.type=='cart'){
+  for(var i=0;i<currentOrder.items.length;i++){
+    var it=currentOrder.items[i];
+    orders.push({game:it.game,name:it.name,price:it.price,id:it.id,nick:it.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code});
+  }
+  saveOrders(); cart=[]; saveCart();
+} else if(currentOrder){
+  orders.push({game:currentOrder.game,name:currentOrder.name,price:currentOrder.price,id:currentOrder.id,nick:currentOrder.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code});
+  saveOrders();
+}
+localStorage.setItem('canserbero_lastId',currentOrder?currentOrder.id||'':''); 
+setProgress(50,'Esperando que CANSERBERO confirme tu Yape');
+alert('✅ Listo! Ya avisamos que pagaste.\nTu barra está en 50%.\nAhora espera a que la tienda confirme tu pago y se llene al 100%.\nPuedes verlo en 📦 Compras.');
+showTab('orders');
+}
+function confirmAllPending(){
+var pin=document.getElementById('adminPin').value;
+if(pin!==ADMIN_PIN){alert('❌ PIN incorrecto. Solo el dueño puede confirmar.');return;}
+var found=false;
+for(var i=0;i<orders.length;i++){ if(orders[i].status=='paid'){orders[i].status='done'; found=true;} }
+if(!found){alert('No hay pagos pendientes por confirmar.');return;}
+saveOrders(); renderOrders();
+alert('✅ PAGO CONFIRMADO! La barra de tus clientes ya está en 100% - Recarga completada.');
+}
+function closeCheckout(){document.getElementById('checkout').classList.remove('active');document.getElementById('home').classList.remove('hidden');showTab('shop');}
 function render(list){var h='';for(var i=0;i<list.length;i++){var p=list[i];h+='<div class="card" onclick="openP(\''+p.id+'\')"><div class="img"><img src="'+p.img+'"><span class="badge">★ TOP</span><span class="cat">'+p.cat+'</span></div><div class="info"><b>'+p.title+'</b><small>'+p.sub+'</small><div class="row"><span>ENTREGA</span><span>'+p.ent+'</span></div><div class="row"><span>DURACION</span><span>'+p.dur+'</span></div><div class="price">'+p.price+'</div><div class="stock">● '+p.stock+'</div><button class="btn">🛒 Comprar</button></div></div>';}document.getElementById('grid').innerHTML=h;}
 function filterCat(c,el){var btns=document.querySelectorAll('.cats button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');el.classList.add('on');if(c=='all')render(products);else{var f=[];for(var j=0;j<products.length;j++)if(products[j].cat==c)f.push(products[j]);render(f);}}
 function goToPrices(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -210,18 +290,25 @@ setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behav
 function selectPkg(i,el){var all=document.querySelectorAll('.pkg');for(var x=0;x<all.length;x++)all[x].classList.remove('sel');el.classList.add('sel');sel=cur.pkgs[i];document.getElementById('selBox').innerHTML='<b>'+sel[0]+'</b> - S/ '+sel[1].toFixed(2);document.getElementById('total').innerText='S/ '+sel[1].toFixed(2);}
 function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');showTab('shop');}
 function showPlayer(nick,id,extra){var box=document.getElementById('verifyResult');box.className='verifyBox ok';box.innerHTML='<div class="playerCard"><img src="https://ui-avatars.com/api/?name='+encodeURIComponent(nick)+'&background=00c853&color=fff&bold=true"><div><b style="font-size:16px">👤 '+nick+'</b><br>🎮 '+cur.game+'<br>🆔 ID: '+id+' '+(extra||'')+'<br><span style="color:#00e676">✅ Este es tu nick, ¿correcto?</span></div></div>';box.style.display='block';verified=true;verifiedNick=nick;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';localStorage.setItem('canserbero_lastId',id);localStorage.setItem('canserbero_lastNick',nick);setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth'});},400);}
-function showManual(id,msg){var box=document.getElementById('verifyResult');verified=false;box.className='verifyBox error';box.innerHTML=(msg||'⚠️ <b>Verifica tu nick</b><br>')+'Tu ID <b>'+id+'</b> tiene formato correcto.<br><b>¿Cuál es tu nick en '+cur.game+'?</b><br><input id="manualNick" placeholder="Escribe tu nick tal como aparece en el juego" style="margin-top:8px"><button onclick="confirmManualNick()" style="background:#00c853;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px">✅ CONFIRMAR QUE ESTE ES MI NICK</button>';box.style.display='block';}
+function showManual(id,msg){var box=document.getElementById('verifyResult');verified=false;box.className='verifyBox error';box.innerHTML=(msg||'⚠️ <b>Verifica tu nick</b><br>')+'Tu ID <b>'+id+'</b> tiene formato correcto.<br><b>¿Cuál es tu nick?</b><br><input id="manualNick" placeholder="Escribe tu nick tal como aparece en el juego" style="margin-top:8px"><button onclick="confirmManualNick()" style="background:#00c853;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px">✅ CONFIRMAR QUE ESTE ES MI NICK</button>';box.style.display='block';}
 function confirmManualNick(){var nick=document.getElementById('manualNick').value.trim();var id=document.getElementById('playerId').value.trim();if(nick.length<2){alert('Escribe tu nick');return;}showPlayer(nick,id,'');}
 function verifyID(){
 var id=document.getElementById('playerId').value.trim();var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value.trim():'';
 var box=document.getElementById('verifyResult');var btn=document.getElementById('verifyBtn');
 if(cur.cat!='Juegos'){if(id.length<5){box.className='verifyBox error';box.innerHTML='❌ Escribe un correo válido';box.style.display='block';return;}showPlayer(id,id,'');return;}
-if(cur.id=='ml'){if(!/^[0-9]{7,12}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID de ML no válido. Ej: 123456789';box.style.display='block';return;}if(!zone){box.className='verifyBox error';box.innerHTML='❌ Falta tu ZONA. Ej: Si tu ID es 123456789 (1234), tu zona es 1234';box.style.display='block';return;}}
-else{if(!/^[0-9]{7,15}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID no válido en '+cur.game+'. Solo números, 7 a 15 dígitos.';box.style.display='block';return;}}
-showManual(id,'✅ <b>ID correcto</b><br>Confirma tu nick para seguir:<br>');
-btn.innerText='🔍 VERIFICAR ID - VER NICK';
+if(cur.id=='ml'){if(!/^[0-9]{7,12}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID de ML no válido';box.style.display='block';return;}if(!zone){box.className='verifyBox error';box.innerHTML='❌ Falta tu ZONA';box.style.display='block';return;}}
+else{if(!/^[0-9]{7,15}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID no válido en '+cur.game;box.style.display='block';return;}}
+showManual(id,'✅ <b>ID correcto</b><br>Confirma tu nick para seguir:<br>');btn.innerText='🔍 VERIFICAR ID - VER NICK';
 }
-function buyNow(){if(!verified){alert('Primero presiona VERIFICAR ID');return;}if(!sel){alert('Elige un paquete primero');return;}var id=document.getElementById('playerId').value;var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value:'';saveOrderLocal();var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID: '+id+(zone?' Zona: '+zone:'')+' - Mi NICK: '+verifiedNick;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');}
+function buyNow(){
+if(!verified){alert('Primero verifica tu ID');return;}
+if(!sel){alert('Elige un paquete');return;}
+var id=document.getElementById('playerId').value;
+currentOrder={type:'single',game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick};
+document.getElementById('checkoutInfo').innerHTML='<div style="display:flex;justify-content:space-between"><span>'+cur.title+' - '+sel[0]+'<br><small style="color:#8aa0b8">ID: '+id+' | Nick: '+verifiedNick+'</small></span><b>S/ '+sel[1].toFixed(2)+'</b></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span>Total a Yapear</span><b style="color:#00e676;font-size:18px">S/ '+sel[1].toFixed(2)+'</b></div>';
+document.getElementById('home').classList.add('hidden'); document.getElementById('detail').classList.remove('active'); document.getElementById('checkout').classList.add('active');
+setProgress(25,'Pedido creado, falta pagar con Yape'); window.scrollTo(0,0);
+}
 render(products); updateCartBadge();
 </script>
 </body>
