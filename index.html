@@ -75,7 +75,7 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <div id="adminPanel" style="display:none">
 <div class="adminBox">
 <b>🔐 PANEL DEL DUEÑO - Solo Danilo</b>
-<p style="font-size:12px;color:#8aa0b8">Aquí te llegan los pedidos con comprobante. Revisa tu Yape y confirma.</p>
+<p style="font-size:12px;color:#8aa0b8">Los pedidos te llegan por WhatsApp. Aquí solo confirmas los que tú hiciste en este celular.</p>
 <div id="adminList"></div>
 <button onclick="confirmAllPending()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold">✅ CONFIRMAR PAGOS PENDIENTES - LLENAR BARRA AL 100%</button>
 </div>
@@ -132,7 +132,7 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <button onclick="copyYape()" style="background:#fff;color:#000;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px">📋 Copiar número de Yape</button>
 <div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:12px">
 <b>🧾 Paso 2: Sube tu comprobante</b>
-<p style="font-size:12px;color:#8aa0b8">1. Yapea el monto exacto<br>2. Toma captura de tu Yape<br>3. Súbela aquí y dale a "Ya pagué"</p>
+<p style="font-size:12px;color:#8aa0b8">1. Yapea el monto exacto<br>2. Toma captura de tu Yape<br>3. Súbela aquí y dale a "Ya pagué" - Se abrirá el WhatsApp de Danilo para enviarle tu pedido</p>
 <div class="uploadBox">
 <input type="file" id="compFile" accept="image/*" onchange="previewComp(event)">
 <button class="uploadBtn" onclick="document.getElementById('compFile').click()">📸 SUBIR COMPROBANTE DE YAPE</button>
@@ -140,8 +140,9 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <img id="compPreview" class="compPreview">
 <p id="compOk" style="display:none;color:#00e676;font-weight:bold;font-size:13px">✅ Comprobante listo para enviar</p>
 </div>
-<input id="yapeCode" placeholder="Nro. de operación de tu Yape Ej: 16979659" style="margin-top:10px">
-<button onclick="iPaid()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:12px;font-weight:bold;font-size:15px">✅ YA PAGUÉ - VERIFICAR MI PAGO</button>
+<input id="yapeCode" placeholder="Nro. de operación de tu Yape Ej: 16979659 - OBLIGATORIO" style="margin-top:10px">
+<button onclick="iPaid()" style="background:#25D366;border:none;width:100%;padding:14px;border-radius:12px;font-weight:bold;font-size:15px">✅ YA PAGUÉ - ENVIAR PEDIDO A DANILO POR WHATSAPP</button>
+<p style="font-size:11px;color:#ffcc00;text-align:center">Al dar clic, se abrirá WhatsApp con tu pedido listo para enviarle a Danilo + aquí debes adjuntar tu captura</p>
 </div>
 <div style="background:#0d1828;border:1px solid #ffcc00;border-radius:14px;padding:14px;margin-top:12px">
 <b>⏳ Estado de tu pedido</b>
@@ -234,7 +235,7 @@ if(o.status=='paid'){ ah+='<div class="panel" style="border-color:#ffcc00"><b>�
 document.getElementById('ordersList').innerHTML=h;
 if(IS_ADMIN){
 document.getElementById('adminPanel').style.display='block';
-document.getElementById('adminList').innerHTML = ah || '<p style="font-size:12px;color:#8aa0b8">No hay pagos pendientes.</p>';
+document.getElementById('adminList').innerHTML = ah || '<p style="font-size:12px;color:#8aa0b8">No hay pagos pendientes en este celular. Los pedidos de clientes llegan por WhatsApp.</p>';
 } else {
 document.getElementById('adminPanel').style.display='none';
 }
@@ -268,28 +269,45 @@ if(pct>=75) document.getElementById('step3').classList.add('done');
 if(pct>=100) document.getElementById('step4').classList.add('done');
 }
 function iPaid(){
-if(!compImage){ if(!confirm('¿Seguro que quieres enviar sin comprobante? Es mejor subir la captura de tu Yape para que te confirmen más rápido.')) return; }
-var code=document.getElementById('yapeCode').value;
+var code=document.getElementById('yapeCode').value.trim();
+if(!code){alert('❌ Escribe tu Nro. de operación de Yape, es obligatorio para que Danilo te confirme. Está en tu Yape después de pagar.');return;}
+if(!compImage){ if(!confirm('¿Quieres enviar sin foto? Te recomiendo subir tu captura antes. Igual en WhatsApp le vas a poder mandar la foto. ¿Seguir?')) return; }
+var msg=''; var total=0;
 if(currentOrder && currentOrder.type=='cart'){
+  msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
   for(var i=0;i<currentOrder.items.length;i++){
     var it=currentOrder.items[i];
+    total+=it.price;
+    msg+='🎮 '+encodeURIComponent(it.game)+' - '+encodeURIComponent(it.name)+'%0A';
+    msg+='🆔 ID: '+encodeURIComponent(it.id)+'%0A';
+    msg+='👤 Nick: '+encodeURIComponent(it.nick)+'%0A';
+    msg+='💰 S/ '+it.price.toFixed(2)+'%0A%0A';
     orders.push({game:it.game,name:it.name,price:it.price,id:it.id,nick:it.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code,comp:compImage});
   }
   saveOrders(); cart=[]; saveCart();
 } else if(currentOrder){
+  total=currentOrder.price;
+  msg='🔥 *NUEVO PEDIDO - CANSERBERO STORE* 🔥%0A%0A';
+  msg+='🎮 '+encodeURIComponent(currentOrder.game)+' - '+encodeURIComponent(currentOrder.name)+'%0A';
+  msg+='🆔 ID: '+encodeURIComponent(currentOrder.id)+'%0A';
+  msg+='👤 Nick: '+encodeURIComponent(currentOrder.nick)+'%0A';
+  msg+='💰 Total: S/ '+total.toFixed(2)+'%0A%0A';
   orders.push({game:currentOrder.game,name:currentOrder.name,price:currentOrder.price,id:currentOrder.id,nick:currentOrder.nick,date:new Date().toLocaleString('es-PE'),status:'paid',yapeCode:code,comp:compImage});
   saveOrders();
 }
+msg+='🧾 *Nro. Operación Yape: '+encodeURIComponent(code)+'*%0A';
+msg+='✅ Ya pagué, te adjunto mi comprobante aquí abajo 👇';
 setProgress(50,'Esperando que Danilo confirme tu Yape');
-alert('✅ Comprobante enviado!\nTu barra está en 50%.\nDanilo va a revisar tu comprobante y la llena al 100%. Míralo en 📦 Compras.');
 compImage=''; document.getElementById('compPreview').style.display='none'; document.getElementById('compOk').style.display='none'; document.getElementById('compFile').value='';
 showTab('orders');
+window.open('https://wa.me/51924883886?text='+msg,'_blank');
+alert('✅ Listo! Se abrió tu WhatsApp con tu pedido.\n1. Dale a ENVIAR\n2. Ahí mismo adjunta tu captura de Yape\nDanilo te va a confirmar.');
 }
 function confirmAllPending(){
 if(!IS_ADMIN){alert('No tienes acceso');return;}
 var found=false;
 for(var i=0;i<orders.length;i++){ if(orders[i].status=='paid'){orders[i].status='done'; found=true;} }
-if(!found){alert('No hay pagos pendientes');return;}
+if(!found){alert('No hay pagos pendientes en este celular. Recuerda: los pedidos de clientes llegan por WhatsApp.');return;}
 saveOrders(); renderOrders();
 alert('✅ PAGO CONFIRMADO! La barra ya está en 100%');
 }
