@@ -14,7 +14,7 @@
 .row{display:flex;justify-content:space-between;font-size:11px;color:#b0c4d8;border-bottom:1px solid #1a2a3f;padding:5px 0}
 .price{text-align:right;font-weight:bold;font-size:16px;margin:8px 0 2px}.stock{font-size:11px;color:#00e676}.btn{background:#0d6efd;color:#fff;border:none;width:100%;padding:10px;border-radius:10px;font-weight:bold;margin-top:6px}
 .wsp{position:fixed;bottom:82px;right:14px;background:#25D366;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;z-index:99}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1422;border-top:1px solid #1e324e;display:flex;justify-content:space-around;padding:10px 0}.nav div{text-align:center;font-size:11px;color:#8aa0b8}.nav div.on{color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1422;border-top:1px solid #1e324e;display:flex;justify-content:space-around;padding:10px 0}.nav div{text-align:center;font-size:11px;color:#8aa0b8;cursor:pointer}.nav div.on{color:#fff;font-weight:bold}
 .detail{display:none;padding:14px}.detail.active{display:block}.home.hidden{display:none}
 .back{background:#1a2a3f;color:#fff;border:none;padding:8px 14px;border-radius:10px;margin-bottom:10px}
 .hero{border-radius:18px;overflow:hidden;height:170px}.hero img{width:100%;height:100%;object-fit:cover}
@@ -22,6 +22,7 @@
 .pkg{display:flex;justify-content:space-between;align-items:center;background:#0d1828;border:1px solid #1e324e;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}.pkg.sel{border-color:#00c853;background:#0a2a1a;box-shadow:0 0 0 2px #00c853}.pkg b{font-size:13px}.pkg small{color:#8aa0b8}.pkg .pr{font-weight:bold}
 input{width:100%;background:#0d1828;border:1px solid #1e324e;color:#fff;padding:13px;border-radius:12px;margin:6px 0}
 .buy{background:#0d6efd;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px}.buy:disabled{background:#333;color:#888}
+.addCart{background:#ffcc00;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:8px}
 .verifyBtn{background:#00c853;color:#000;border:none;width:100%;padding:13px;border-radius:12px;font-weight:bold;margin-top:4px;cursor:pointer}
 .verifyBox{border-radius:12px;padding:12px;margin-top:10px;font-size:13px;display:none}
 .verifyBox.ok{background:#0a2a1a;border:1px solid #00c853;display:block}
@@ -31,11 +32,15 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 .playerCard img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #00c853}
 .priceZone{scroll-margin-top:10px;border:2px solid #00c853;border-radius:16px;padding:12px;background:#0a1422}
 .goPrice{background:#ffcc00;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:bold;margin:10px 0;cursor:pointer}
+.panel{background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin:10px 0}
+.cartItem{display:flex;justify-content:space-between;background:#050a12;padding:12px;border-radius:10px;margin-bottom:8px}
 </style>
 </head>
 <body>
 <div id="home">
-<div class="top"><h1>Todos los productos</h1><p>CANSERBERO STORE</p></div>
+<div class="top"><h1 id="pageTitle">Todos los productos</h1><p>CANSERBERO STORE</p></div>
+
+<div id="shopView">
 <div class="cats">
 <button class="on" onclick="filterCat('all',this)">Todos</button>
 <button onclick="filterCat('Juegos',this)">Juegos</button>
@@ -45,13 +50,38 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <div class="grid" id="grid"></div>
 </div>
 
+<div id="cartView" style="display:none;padding:0 14px">
+<h3 style="color:#fff;font-size:16px">🛒 Tu Carrito</h3>
+<div id="cartList"></div>
+<div id="cartTotal" style="display:flex;justify-content:space-between;font-weight:bold;margin:10px 0"></div>
+<button class="buy" id="cartBuyBtn" onclick="buyCart()" style="display:none">⚡ Comprar todo por WhatsApp</button>
+<button onclick="clearCart()" style="background:transparent;color:#ff5252;border:1px solid #ff5252;width:100%;padding:10px;border-radius:10px;margin-top:8px">Vaciar carrito</button>
+</div>
+
+<div id="ordersView" style="display:none;padding:0 14px">
+<h3 style="color:#fff;font-size:16px">📦 Mis Compras</h3>
+<p style="font-size:12px;color:#8aa0b8">Aquí se guardan tus pedidos en este celular, sin crear cuenta.</p>
+<div id="ordersList"></div>
+</div>
+
+<div id="accountView" style="display:none;padding:0 14px">
+<h3 style="color:#fff;font-size:16px">👤 Mi cuenta</h3>
+<div class="panel"><b>✅ No necesitas crear cuenta</b><p style="font-size:12px;color:#8aa0b8">En CANSERBERO STORE compras solo con tu ID y WhatsApp. Más rápido y sin contraseña.</p>
+<p style="font-size:13px">🆔 Último ID usado: <b id="lastId">Ninguno todavía</b></p>
+<p style="font-size:13px">👤 Último Nick: <b id="lastNick">Ninguno todavía</b></p>
+</div>
+<div class="panel"><b>🎧 Soporte</b><p style="font-size:12px;color:#8aa0b8">Si tu recarga no llegó, escríbenos con tu comprobante.</p>
+<a href="https://wa.me/51924883886?text=Hola%20necesito%20ayuda%20con%20mi%20pedido" style="display:block;background:#25D366;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold">💬 Hablar con Soporte</a></div>
+<div class="panel"><b>💳 Pagos</b><p style="font-size:12px;color:#8aa0b8">Yape / Plin / Transferencia<br>El número de Yape te lo pasamos por WhatsApp al confirmar tu pedido.</p></div>
+</div>
+</div>
+
 <div id="detail" class="detail">
 <button class="back" onclick="goHome()">← Volver</button>
 <div class="hero"><img id="dImg"></div>
 <h2 id="dTitle"></h2><p id="dSub" style="color:#8aa0b8;font-size:13px"></p>
 <button class="goPrice" onclick="goToPrices()">⬇ VER PRECIOS Y PAQUETES ⬇</button>
 <div class="feat"><div>💎<br>Paquetes</div><div>🛡️<br>Compra segura</div><div>📦<br>Entrega digital</div><div>🎧<br>Soporte</div></div>
-
 <div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px">
 <b>👤 1. VERIFICA TU ID</b>
 <p style="font-size:12px;color:#8aa0b8" id="idLabel">Ingresa tu ID del juego</p>
@@ -60,16 +90,16 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <input id="zoneId" placeholder="Zona / Server - Ej: ML: 1234">
 <p style="font-size:11px;color:#8aa0b8;margin:0">Mobile Legends: tu ID es como 123456789 (1234) - El número entre paréntesis es la Zona</p>
 </div>
-<button class="verifyBtn" id="verifyBtn" onclick="verifyID()">🔍 VERIFICAR ID - VER NICK REAL</button>
+<button class="verifyBtn" id="verifyBtn" onclick="verifyID()">🔍 VERIFICAR ID - VER NICK</button>
 <div id="verifyResult" class="verifyBox"></div>
 </div>
-
 <div id="priceZone" class="priceZone" style="margin-top:14px">
 <h3 style="margin:0 0 10px;color:#00e676;font-size:15px">💰 2. ELIGE TU PAQUETE - PRECIOS</h3>
 <div id="pkgs"></div>
 <div style="background:#050a12;padding:12px;border-radius:10px;margin-top:10px">
 <div id="selBox" style="font-size:13px;color:#8aa0b8">Aún no eliges un paquete</div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><b id="total">S/ 0.00</b></div>
+<button class="addCart" onclick="addToCart()">🛒 Agregar al Carrito</button>
 <button class="buy" id="buyBtn" onclick="buyNow()">⚡ Comprar ahora</button>
 <p id="buyHint" style="text-align:center;font-size:11px;color:#ffcc00">Primero verifica tu ID para ver tu nick</p>
 </div>
@@ -77,7 +107,12 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 
 <a class="wsp" href="https://wa.me/51924883886?text=Hola%20CANSERBERO%20STORE">💬</a>
-<div class="nav"><div class="on">🏠<br>Tienda</div><div>🛒<br>Carrito</div><div>📦<br>Compras</div><div>👤<br>Mi cuenta</div></div>
+<div class="nav">
+<div class="on" id="navShop" onclick="showTab('shop')">🏠<br>Tienda</div>
+<div id="navCart" onclick="showTab('cart')">🛒<br>Carrito <span id="cartCount"></span></div>
+<div id="navOrders" onclick="showTab('orders')">📦<br>Compras</div>
+<div id="navAccount" onclick="showTab('account')">👤<br>Mi cuenta</div>
+</div>
 
 <script>
 var products=[
@@ -97,6 +132,60 @@ var products=[
 {id:'canva',title:'CANVA PRO',sub:'ACTIVACION',cat:'Software',img:'dae459bb420479fe8323b411f9b02a13.jpg',price:'S/ 4.00',stock:'En stock',dur:'30 DIAS',ent:'ACTIVACION',game:'STREAMING',pkgs:[['Perfil Individual - 30 Dias',4]]}
 ];
 var cur=null, sel=null, verified=false, verifiedNick='';
+var cart = JSON.parse(localStorage.getItem('canserbero_cart')||'[]');
+var orders = JSON.parse(localStorage.getItem('canserbero_orders')||'[]');
+function saveCart(){localStorage.setItem('canserbero_cart',JSON.stringify(cart));updateCartBadge();}
+function saveOrders(){localStorage.setItem('canserbero_orders',JSON.stringify(orders));}
+function updateCartBadge(){document.getElementById('cartCount').innerText = cart.length? '('+cart.length+')':'';}
+function showTab(tab){
+document.getElementById('detail').classList.remove('active');
+document.getElementById('home').classList.remove('hidden');
+document.getElementById('shopView').style.display = tab=='shop'?'block':'none';
+document.getElementById('cartView').style.display = tab=='cart'?'block':'none';
+document.getElementById('ordersView').style.display = tab=='orders'?'block':'none';
+document.getElementById('accountView').style.display = tab=='account'?'block':'none';
+document.getElementById('pageTitle').innerText = tab=='shop'?'Todos los productos':tab=='cart'?'Mi Carrito':tab=='orders'?'Mis Compras':'Mi Cuenta';
+var ids=['navShop','navCart','navOrders','navAccount']; for(var i=0;i<ids.length;i++) document.getElementById(ids[i]).classList.remove('on');
+if(tab=='shop') document.getElementById('navShop').classList.add('on');
+if(tab=='cart') {document.getElementById('navCart').classList.add('on'); renderCart();}
+if(tab=='orders') {document.getElementById('navOrders').classList.add('on'); renderOrders();}
+if(tab=='account') {document.getElementById('navAccount').classList.add('on'); document.getElementById('lastId').innerText = localStorage.getItem('canserbero_lastId')||'Ninguno todavía'; document.getElementById('lastNick').innerText = localStorage.getItem('canserbero_lastNick')||'Ninguno todavía';}
+window.scrollTo(0,0);
+}
+function renderCart(){
+var h=''; var total=0;
+if(cart.length==0){h='<p style="color:#8aa0b8;font-size:13px">Tu carrito está vacío. Elige un paquete y dale a "Agregar al Carrito".</p>';}
+for(var i=0;i<cart.length;i++){total+=cart[i].price; h+='<div class="cartItem"><div><b>'+cart[i].game+'</b><br><span style="font-size:12px;color:#8aa0b8">'+cart[i].name+'<br>ID: '+cart[i].id+' | Nick: '+cart[i].nick+'</span></div><b>S/ '+cart[i].price.toFixed(2)+'</b></div>';}
+document.getElementById('cartList').innerHTML=h;
+document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total</span><b>S/ '+total.toFixed(2)+'</b>':'';
+document.getElementById('cartBuyBtn').style.display = cart.length? 'block':'none';
+}
+function renderOrders(){
+var h=''; if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras. Cuando compres, aquí te van a aparecer.</p>';}
+for(var i=orders.length-1;i>=0;i--){h+='<div class="panel"><b>'+orders[i].game+' - '+orders[i].name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+orders[i].id+' | Nick: '+orders[i].nick+'<br>Fecha: '+orders[i].date+'</span><br><b>S/ '+orders[i].price.toFixed(2)+'</b> - <span style="color:#ffcc00">Pendiente por WhatsApp</span></div>';}
+document.getElementById('ordersList').innerHTML=h;
+}
+function clearCart(){cart=[];saveCart();renderCart();}
+function addToCart(){
+if(!verified){alert('Primero verifica tu ID');return;}
+if(!sel){alert('Elige un paquete');return;}
+var id=document.getElementById('playerId').value;
+cart.push({game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick});
+saveCart(); saveOrderLocal();
+alert('✅ Agregado al Carrito: '+sel[0]); showTab('cart');
+}
+function saveOrderLocal(){
+var id=document.getElementById('playerId').value;
+orders.push({game:cur.title,name:sel[0],price:sel[1],id:id,nick:verifiedNick,date:new Date().toLocaleString('es-PE')});
+saveOrders();
+localStorage.setItem('canserbero_lastId',id); localStorage.setItem('canserbero_lastNick',verifiedNick);
+}
+function buyCart(){
+if(cart.length==0) return;
+var msg='Hola CANSERBERO STORE, quiero comprar mi carrito:\n';
+for(var i=0;i<cart.length;i++){msg+='- '+cart[i].game+' - '+cart[i].name+' - S/ '+cart[i].price+' - ID: '+cart[i].id+' - Nick: '+cart[i].nick+'\n';}
+window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');
+}
 function render(list){var h='';for(var i=0;i<list.length;i++){var p=list[i];h+='<div class="card" onclick="openP(\''+p.id+'\')"><div class="img"><img src="'+p.img+'"><span class="badge">★ TOP</span><span class="cat">'+p.cat+'</span></div><div class="info"><b>'+p.title+'</b><small>'+p.sub+'</small><div class="row"><span>ENTREGA</span><span>'+p.ent+'</span></div><div class="row"><span>DURACION</span><span>'+p.dur+'</span></div><div class="price">'+p.price+'</div><div class="stock">● '+p.stock+'</div><button class="btn">🛒 Comprar</button></div></div>';}document.getElementById('grid').innerHTML=h;}
 function filterCat(c,el){var btns=document.querySelectorAll('.cats button');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');el.classList.add('on');if(c=='all')render(products);else{var f=[];for(var j=0;j<products.length;j++)if(products[j].cat==c)f.push(products[j]);render(f);}}
 function goToPrices(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -106,44 +195,34 @@ sel=null;verified=false;verifiedNick='';
 document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('active');
 document.getElementById('dImg').src=cur.img;document.getElementById('dTitle').innerText=cur.title;document.getElementById('dSub').innerText=cur.sub;
 document.getElementById('total').innerText='S/ 0.00';document.getElementById('selBox').innerText='Aún no eliges un paquete';
-document.getElementById('playerId').value='';document.getElementById('zoneId').value='';document.getElementById('verifyResult').style.display='none';document.getElementById('verifyResult').className='verifyBox';document.getElementById('buyBtn').disabled=true;document.getElementById('buyHint').style.display='block';
-document.getElementById('zoneWrap').style.display=cur.needZone?'block':'none';document.getElementById('verifyBtn').innerText='🔍 VERIFICAR ID - VER NICK REAL';
+document.getElementById('playerId').value=localStorage.getItem('canserbero_lastId')||'';document.getElementById('zoneId').value='';document.getElementById('verifyResult').style.display='none';document.getElementById('verifyResult').className='verifyBox';document.getElementById('buyBtn').disabled=true;document.getElementById('buyHint').style.display='block';
+document.getElementById('zoneWrap').style.display=cur.needZone?'block':'none';document.getElementById('verifyBtn').innerText='🔍 VERIFICAR ID - VER NICK';
 if(cur.cat!='Juegos'){document.getElementById('idLabel').innerText='Ingresa tu correo / WhatsApp';document.getElementById('playerId').placeholder='Tu correo';}
 else if(cur.id=='ml'){document.getElementById('idLabel').innerText='Ingresa tu ID y Zona de Mobile Legends';document.getElementById('playerId').placeholder='ID: Ej 123456789';}
-else if(cur.id=='ff'){document.getElementById('idLabel').innerText='Ingresa tu ID de Free Fire';document.getElementById('playerId').placeholder='Ej 2345678901';}
+else if(cur.id=='ff'){document.getElementById('idLabel').innerText='Ingresa tu ID de Free Fire';document.getElementById('playerId').placeholder='Ej 2797099057';}
 else if(cur.id=='pubg'){document.getElementById('idLabel').innerText='Ingresa tu ID de PUBG Mobile';document.getElementById('playerId').placeholder='Ej 5123456789';}
 else{document.getElementById('idLabel').innerText='Ingresa tu ID de '+cur.game;document.getElementById('playerId').placeholder='Tu ID en '+cur.game;}
 var h='';for(var k=0;k<cur.pkgs.length;k++){h+='<div class="pkg" onclick="selectPkg('+k+',this)"><div><b>'+cur.pkgs[k][0]+'</b><br><small>Entrega automática</small></div><div class="pr">S/ '+cur.pkgs[k][1].toFixed(2)+'</div></div>';}
 document.getElementById('pkgs').innerHTML=h;
-// BAJA AUTOMATICO A PRECIOS
 window.scrollTo(0,0);
 setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth',block:'start'});},350);
 }
 function selectPkg(i,el){var all=document.querySelectorAll('.pkg');for(var x=0;x<all.length;x++)all[x].classList.remove('sel');el.classList.add('sel');sel=cur.pkgs[i];document.getElementById('selBox').innerHTML='<b>'+sel[0]+'</b> - S/ '+sel[1].toFixed(2);document.getElementById('total').innerText='S/ '+sel[1].toFixed(2);}
-function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0);}
-function showPlayer(nick,id,extra){var box=document.getElementById('verifyResult');box.className='verifyBox ok';box.innerHTML='<div class="playerCard"><img src="https://ui-avatars.com/api/?name='+encodeURIComponent(nick)+'&background=00c853&color=fff&bold=true"><div><b style="font-size:16px">👤 '+nick+'</b><br>🎮 '+cur.game+'<br>🆔 ID: '+id+' '+(extra||'')+'<br><span style="color:#00e676">✅ Este es tu nick, ¿correcto?</span></div></div>';box.style.display='block';verified=true;verifiedNick=nick;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth'});},400);}
-function showManual(id,extra){var box=document.getElementById('verifyResult');verified=false;box.className='verifyBox error';box.innerHTML='⚠️ <b>No se pudo consultar el nick</b><br>La API de '+cur.game+' está saturada.<br>Tu ID <b>'+id+'</b> tiene formato correcto.<br><b>¿Cuál es tu nick?</b><br><input id="manualNick" placeholder="Escribe tu nick tal como aparece en '+cur.game+'" style="margin-top:8px"><button onclick="confirmManualNick()" style="background:#00c853;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px">✅ CONFIRMAR QUE ESTE ES MI NICK</button>';box.style.display='block';}
+function goHome(){document.getElementById('detail').classList.remove('active');document.getElementById('home').classList.remove('hidden');showTab('shop');}
+function showPlayer(nick,id,extra){var box=document.getElementById('verifyResult');box.className='verifyBox ok';box.innerHTML='<div class="playerCard"><img src="https://ui-avatars.com/api/?name='+encodeURIComponent(nick)+'&background=00c853&color=fff&bold=true"><div><b style="font-size:16px">👤 '+nick+'</b><br>🎮 '+cur.game+'<br>🆔 ID: '+id+' '+(extra||'')+'<br><span style="color:#00e676">✅ Este es tu nick, ¿correcto?</span></div></div>';box.style.display='block';verified=true;verifiedNick=nick;document.getElementById('buyBtn').disabled=false;document.getElementById('buyHint').style.display='none';localStorage.setItem('canserbero_lastId',id);localStorage.setItem('canserbero_lastNick',nick);setTimeout(function(){document.getElementById('priceZone').scrollIntoView({behavior:'smooth'});},400);}
+function showManual(id,msg){var box=document.getElementById('verifyResult');verified=false;box.className='verifyBox error';box.innerHTML=(msg||'⚠️ <b>Verifica tu nick</b><br>')+'Tu ID <b>'+id+'</b> tiene formato correcto.<br><b>¿Cuál es tu nick en '+cur.game+'?</b><br><input id="manualNick" placeholder="Escribe tu nick tal como aparece en el juego" style="margin-top:8px"><button onclick="confirmManualNick()" style="background:#00c853;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px">✅ CONFIRMAR QUE ESTE ES MI NICK</button>';box.style.display='block';}
 function confirmManualNick(){var nick=document.getElementById('manualNick').value.trim();var id=document.getElementById('playerId').value.trim();if(nick.length<2){alert('Escribe tu nick');return;}showPlayer(nick,id,'');}
-async function verifyID(){
+function verifyID(){
 var id=document.getElementById('playerId').value.trim();var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value.trim():'';
 var box=document.getElementById('verifyResult');var btn=document.getElementById('verifyBtn');
 if(cur.cat!='Juegos'){if(id.length<5){box.className='verifyBox error';box.innerHTML='❌ Escribe un correo válido';box.style.display='block';return;}showPlayer(id,id,'');return;}
-if(cur.id=='ml'){if(!/^[0-9]{7,12}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID de ML no válido. Ej: 123456789';box.style.display='block';return;}if(!zone){box.className='verifyBox error';box.innerHTML='❌ Falta tu ZONA / SERVER. Ej: Si tu ID es 123456789 (1234), tu zona es 1234';box.style.display='block';return;}}
+if(cur.id=='ml'){if(!/^[0-9]{7,12}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID de ML no válido. Ej: 123456789';box.style.display='block';return;}if(!zone){box.className='verifyBox error';box.innerHTML='❌ Falta tu ZONA. Ej: Si tu ID es 123456789 (1234), tu zona es 1234';box.style.display='block';return;}}
 else{if(!/^[0-9]{7,15}$/.test(id)){box.className='verifyBox error';box.innerHTML='❌ ID no válido en '+cur.game+'. Solo números, 7 a 15 dígitos.';box.style.display='block';return;}}
-btn.innerText='⏳ Buscando tu nick en '+cur.game+'...';btn.disabled=true;box.className='verifyBox ok';box.innerHTML='🔍 Consultando servidor de '+cur.game+'...';box.style.display='block';
-var nick='';
-try{
-if(cur.id=='ff'){var r=await fetch('https://free-fire-api.vercel.app/api/info?uid='+id);var d=await r.json();nick=d.nickname||d.name||(d.data&&d.data.nickname)||'';if(!nick){var r2=await fetch('https://api-freefire.vercel.app/player/'+id);var d2=await r2.json();nick=d2.nickname||d2.name||'';}}
-if(cur.id=='ml'){var r=await fetch('https://api-mobile-legends.vercel.app/api/check?id='+id+'&zone='+zone);var d=await r.json();nick=d.nickname||d.name||d.username||(d.data&&d.data.nickname)||'';if(!nick){var r2=await fetch('https://mlbb-api.vercel.app/api/player?id='+id+'&server='+zone);var d2=await r2.json();nick=d2.nickname||d2.name||'';}}
-if(cur.id=='pubg'){var r=await fetch('https://pubg-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||d.playerName||'';}
-if(cur.id=='bs'){var r=await fetch('https://blood-strike-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||'';}
-if(cur.id=='far'){var r=await fetch('https://farlight-api.vercel.app/api/player/'+id);var d=await r.json();nick=d.nickname||d.name||'';}
-}catch(e){nick='';}
-if(nick){showPlayer(nick,id,zone?' | Zona: '+zone:'');}else{showManual(id,zone?' | Zona: '+zone:'');}
-btn.innerText='🔍 VERIFICAR ID - VER NICK REAL';btn.disabled=false;
+showManual(id,'✅ <b>ID correcto</b><br>Confirma tu nick para seguir:<br>');
+btn.innerText='🔍 VERIFICAR ID - VER NICK';
 }
-function buyNow(){if(!verified){alert('Primero presiona VERIFICAR ID');return;}if(!sel){alert('Elige un paquete primero');return;}var id=document.getElementById('playerId').value;var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value:'';var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID: '+id+(zone?' Zona: '+zone:'')+' - Mi NICK: '+verifiedNick;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');}
-render(products);
+function buyNow(){if(!verified){alert('Primero presiona VERIFICAR ID');return;}if(!sel){alert('Elige un paquete primero');return;}var id=document.getElementById('playerId').value;var zone=document.getElementById('zoneId')?document.getElementById('zoneId').value:'';saveOrderLocal();var msg='Hola CANSERBERO STORE, quiero '+cur.title+' - '+sel[0]+' - S/ '+sel[1]+' - Mi ID: '+id+(zone?' Zona: '+zone:'')+' - Mi NICK: '+verifiedNick;window.open('https://wa.me/51924883886?text='+encodeURIComponent(msg),'_blank');}
+render(products); updateCartBadge();
 </script>
 </body>
 </html>
