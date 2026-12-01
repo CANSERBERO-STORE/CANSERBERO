@@ -46,6 +46,7 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 .uploadBox input{display:none}
 .uploadBtn{background:#5b2d8e;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:bold;width:100%}
 .compPreview{width:100%;border-radius:12px;margin-top:10px;display:none}
+.adminBox{background:#1a0a0a;border:2px solid #ff5252;border-radius:14px;padding:14px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -68,14 +69,16 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <button onclick="clearCart()" style="background:transparent;color:#ff5252;border:1px solid #ff5252;width:100%;padding:10px;border-radius:10px;margin-top:8px">Vaciar carrito</button>
 </div>
 <div id="ordersView" style="display:none;padding:0 14px">
-<h3 style="color:#fff;font-size:16px">📦 Mis Compras - Estado de tu pago</h3>
-<p style="font-size:12px;color:#8aa0b8">Aquí ves tu barra y tu comprobante. Cuando Danilo confirme tu Yape, se llena al 100%.</p>
+<h3 style="color:#fff;font-size:16px">📦 Mis Compras</h3>
+<p style="font-size:12px;color:#8aa0b8">Aquí ves tu barra. Cuando Danilo confirme tu Yape, se llena al 100%.</p>
 <div id="ordersList"></div>
-<div class="panel" style="border-color:#ffcc00">
-<b>🔐 ¿Eres el dueño? Confirmar pago</b>
-<p style="font-size:12px;color:#8aa0b8">Revisa el comprobante del cliente y confirma. PIN: 1234</p>
-<input id="adminPin" type="password" placeholder="PIN del dueño - 152369">
-<button onclick="confirmAllPending()" style="background:#00c853;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold">✅ CONFIRMAR QUE YA ME PAGÓ - LLENAR BARRA</button>
+<div id="adminPanel" style="display:none">
+<div class="adminBox">
+<b>🔐 PANEL DEL DUEÑO - Solo Danilo</b>
+<p style="font-size:12px;color:#8aa0b8">Aquí te llegan los pedidos con comprobante. Revisa tu Yape y confirma.</p>
+<div id="adminList"></div>
+<button onclick="confirmAllPending()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold">✅ CONFIRMAR PAGOS PENDIENTES - LLENAR BARRA AL 100%</button>
+</div>
 </div>
 </div>
 <div id="accountView" style="display:none;padding:0 14px">
@@ -115,12 +118,10 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 </div>
 
-<!-- PANTALLA DE PAGO YAPE -->
 <div id="checkout" class="detail">
 <button class="back" onclick="closeCheckout()">← Volver</button>
 <h2>💜 Paga con Yape</h2>
 <div id="checkoutInfo" style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px"></div>
-
 <div id="yapeSection" class="qrBox">
 <b style="font-size:14px">ESCANEA ESTE QR CON YAPE</b><br>
 <img src="yape.jpg" onerror="this.src='https://via.placeholder.com/300x300?text=SUBE+TU+QR+yape.jpg'">
@@ -129,7 +130,6 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 <div class="yapeNum">📱 Yape: 924 883 886<br><span style="font-size:13px;font-weight:normal">Danilo Quispe Mañaccasa</span></div>
 <button onclick="copyYape()" style="background:#fff;color:#000;border:none;width:100%;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px">📋 Copiar número de Yape</button>
-
 <div style="background:#0d1828;border:1px solid #1e324e;border-radius:14px;padding:14px;margin-top:12px">
 <b>🧾 Paso 2: Sube tu comprobante</b>
 <p style="font-size:12px;color:#8aa0b8">1. Yapea el monto exacto<br>2. Toma captura de tu Yape<br>3. Súbela aquí y dale a "Ya pagué"</p>
@@ -140,10 +140,9 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 <img id="compPreview" class="compPreview">
 <p id="compOk" style="display:none;color:#00e676;font-weight:bold;font-size:13px">✅ Comprobante listo para enviar</p>
 </div>
-<input id="yapeCode" placeholder="Últimos 4 dígitos de tu Yape (opcional) Ej: 1234" style="margin-top:10px">
+<input id="yapeCode" placeholder="Nro. de operación de tu Yape Ej: 16979659" style="margin-top:10px">
 <button onclick="iPaid()" style="background:#00c853;border:none;width:100%;padding:14px;border-radius:12px;font-weight:bold;font-size:15px">✅ YA PAGUÉ - VERIFICAR MI PAGO</button>
 </div>
-
 <div style="background:#0d1828;border:1px solid #ffcc00;border-radius:14px;padding:14px;margin-top:12px">
 <b>⏳ Estado de tu pedido</b>
 <div class="step done" id="step1"><span>1</span> Pedido creado</div>
@@ -164,10 +163,11 @@ h3{margin:18px 0 10px;font-size:13px;color:#8aa0b8}
 </div>
 
 <script>
-var ADMIN_PIN = "1234";
+var ADMIN_PIN = "152369";
 var YAPE_NUMBER = "924883886";
 var YAPE_NAME = "Danilo Quispe Mañaccasa";
 var compImage = '';
+var IS_ADMIN = window.location.search.indexOf('admin=152369') !== -1;
 var products=[
 {id:'ff',title:'FREE FIRE +10%',sub:'DIAMANTES Y EXTRAS',cat:'Juegos',img:'9a8f52c629fa0de987c5547232161a37.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'FREE FIRE',pkgs:[['100 + 10 Diamantes',3],['310 + 31 Diamantes',9],['520 + 52 Diamantes',14],['1060 + 106 Diamantes',26],['2180 + 218 Diamantes',48],['5600 + 560 Diamantes',118],['11200 + 1120 Diamantes',232]]},
 {id:'bs',title:'BLOOD STRIKE',sub:'GOLD Y PAQUETES',cat:'Juegos',img:'ca73ad9ce1cc7484e3bd27c9ffe7b71a.jpg',price:'S/ 3.00',stock:'En stock',dur:'PRODUCTO DIGITAL',ent:'AUTOMATICA',game:'BLOOD STRIKE',pkgs:[['Strike Pass Elite',13.4],['Strike Pass Premium',30.5],['100 + 5 Golds',3],['300 + 20 Golds',9.6],['500 + 40 Golds',15.3],['1000 + 100 Golds',29],['2000 + 260 Golds',55],['5000 + 800 Golds',136]]},
@@ -220,16 +220,24 @@ document.getElementById('cartTotal').innerHTML = cart.length? '<span>Total a pag
 document.getElementById('cartBuyBtn').style.display = cart.length? 'block':'none';
 }
 function renderOrders(){
-var h=''; if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras.</p>';}
+var h=''; var ah='';
+if(orders.length==0){h='<p style="color:#8aa0b8;font-size:13px">Aún no tienes compras.</p>';}
 for(var i=orders.length-1;i>=0;i--){
 var o=orders[i]; var pct = o.status=='paid'?50:o.status=='done'?100:25;
 var txt = o.status=='paid'?'⏳ 50% - Esperando que Danilo confirme':o.status=='done'?'✅ 100% - Recarga completada':'📝 25% - Pedido creado';
 var col = o.status=='done'?'#00e676':'#ffcc00';
-h+='<div class="panel"><b>'+o.game+' - '+o.name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+o.id+' | Nick: '+o.nick+'<br>'+o.date+'</span>';
-if(o.comp){h+='<br><b style="font-size:12px">🧾 Comprobante:</b><br><img src="'+o.comp+'" style="width:100%;border-radius:10px;margin-top:6px" onclick="window.open(this.src)">';}
+h+='<div class="panel"><b>'+o.game+' - '+o.name+'</b><br><span style="font-size:12px;color:#8aa0b8">ID: '+o.id+' | Nick: '+o.nick+'<br>'+o.date+(o.yapeCode?' | Operación: '+o.yapeCode:'')+'</span>';
+if(o.comp){h+='<br><b style="font-size:12px">🧾 Comprobante:</b><br><img src="'+o.comp+'" style="width:100%;border-radius:10px;margin-top:6px">';}
 h+='<div class="bar"><div class="barFill" style="width:'+pct+'%"></div></div><b style="color:'+col+'">'+txt+'</b><br><b>S/ '+o.price.toFixed(2)+'</b></div>';
+if(o.status=='paid'){ ah+='<div class="panel" style="border-color:#ffcc00"><b>⚠️ PENDIENTE: '+o.game+' - '+o.name+'</b><br><span style="font-size:12px">ID: '+o.id+' | Nick: '+o.nick+' | S/ '+o.price+' | Op: '+(o.yapeCode||'sin código')+'</span>'+(o.comp?'<br><img src="'+o.comp+'" style="width:100%;border-radius:10px;margin-top:6px">':'')+'</div>'; }
 }
 document.getElementById('ordersList').innerHTML=h;
+if(IS_ADMIN){
+document.getElementById('adminPanel').style.display='block';
+document.getElementById('adminList').innerHTML = ah || '<p style="font-size:12px;color:#8aa0b8">No hay pagos pendientes.</p>';
+} else {
+document.getElementById('adminPanel').style.display='none';
+}
 }
 function clearCart(){cart=[];saveCart();renderCart();}
 function copyYape(){navigator.clipboard.writeText(YAPE_NUMBER); alert('✅ Número copiado: '+YAPE_NUMBER+' - '+YAPE_NAME);}
@@ -278,8 +286,7 @@ compImage=''; document.getElementById('compPreview').style.display='none'; docum
 showTab('orders');
 }
 function confirmAllPending(){
-var pin=document.getElementById('adminPin').value;
-if(pin!==ADMIN_PIN){alert('❌ PIN incorrecto');return;}
+if(!IS_ADMIN){alert('No tienes acceso');return;}
 var found=false;
 for(var i=0;i<orders.length;i++){ if(orders[i].status=='paid'){orders[i].status='done'; found=true;} }
 if(!found){alert('No hay pagos pendientes');return;}
@@ -332,6 +339,7 @@ setProgress(25,'Pedido creado, falta pagar con Yape');
 setTimeout(function(){document.getElementById('yapeSection').scrollIntoView({behavior:'smooth',block:'start'});},400);
 }
 render(products); updateCartBadge();
+if(IS_ADMIN){ showTab('orders'); }
 </script>
 </body>
 </html>
